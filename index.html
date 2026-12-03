@@ -502,10 +502,10 @@
       <P_12>23</P_12>
     </FaWiersz>
     <Platnosc>
-      <FormaPlatnosci>6</FormaPlatnosci>
       <TerminPlatnosci>
         <Termin>2026-12-17</Termin>
       </TerminPlatnosci>
+      <FormaPlatnosci>6</FormaPlatnosci>
     </Platnosc>
   </Fa>
 </Faktura></script>
@@ -1013,6 +1013,17 @@
 
     if (!ch(fa, 'P_6') && !ch(fa, 'OkresFa') && !ch(fa, 'ZaliczkaCzesciowa')) {
       add('warn', 'Brak daty sprzedaży', 'Dodaj P_6, OkresFa albo ZaliczkaCzesciowa — data dostawy lub wykonania usługi.');
+    }
+
+    var plat = ch(fa, 'Platnosc');
+    if (plat) {
+      var pn = Array.prototype.map.call(plat.children, function (c) { return c.localName; });
+      var iT = pn.indexOf('TerminPlatnosci'), iF = pn.indexOf('FormaPlatnosci');
+      if (iT > -1 && iF > -1 && iF < iT) {
+        add('err', 'Zła kolejność w Platnosc', 'Schemat wymaga najpierw TerminPlatnosci, potem FormaPlatnosci — odwrotna kolejność powoduje odrzucenie pliku.');
+      } else if (iF > -1) {
+        add('ok', 'Kolejność elementów Platnosc poprawna', '');
+      }
     }
 
     return res;
