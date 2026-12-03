@@ -134,6 +134,8 @@ textarea{min-height:230px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas
 
 /* --- checker layout --- */
 .checker-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:18px;align-items:start}
+.res-col{min-width:0}
+.res-col .rs-inline{margin-top:12px}
 @media(max-width:960px){.checker-grid{grid-template-columns:1fr}}
 .res-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .res-head h3{font-size:16px}
@@ -157,6 +159,8 @@ textarea{min-height:230px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas
 .callout{display:flex;gap:10px;background:#eef3fc;border:1px solid #d6e1f6;border-radius:10px;padding:11px 13px;font-size:12.8px;color:#2a3a5c;line-height:1.5}
 .callout .ci{flex:none;width:18px;height:18px;border-radius:50%;background:var(--navy-2);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;margin-top:1px}
 .callout.warn{background:var(--amber-bg);border-color:#f0dcb8;color:#5c3c04}
+#resCaveat{margin-top:10px}
+.res-item:last-child{border-bottom:none}
 .callout.warn .ci{background:var(--amber)}
 
 /* --- limit table --- */

@@ -171,6 +171,7 @@
         <p class="hint">Obsługiwany jest XML struktury logicznej FA(3) — obowiązującej od 1 lutego 2026 r. Pliki FA(2) oznaczamy jako nieaktualne.</p>
       </div>
 
+      <div class="res-col">
       <div class="card panel" id="checkResult">
         <div class="res-head">
           <div>
@@ -184,6 +185,8 @@
           <span class="ci" aria-hidden="true">!</span>
           <div>To kontrola struktury i logiki, a nie pełna walidacja XSD. Plik może przejść tutaj, a mimo to zostać odrzucony przez KSeF z powodu reguł krzyżowych albo nieaktualnej wersji schematu.</div>
         </div>
+      </div>
+      </div>
       </div>
     </div>
   </section>
@@ -625,7 +628,7 @@
       box.className = 'verdict err';
     } else {
       daysEl.textContent = 'obowiązek trwa (' + Math.abs(d) + ' ' + dayWord(Math.abs(d)) + ' temu)';
-      box.className = 'verdict err';
+      box.className = 'verdict';
     }
     $('verdictWhy').textContent = why;
 
