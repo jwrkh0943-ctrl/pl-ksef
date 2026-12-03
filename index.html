@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="pl" data-site="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KSeF 2.0 od 1 stycznia 2027 — test obowiązku, walidator XML FA(3) i limit 10 000 zł</title>
+<meta name="description" content="Sprawdź w minutę, od kiedy masz obowiązek wystawiania faktur w KSeF 2.0, przeanalizuj XML FA(3) przed wysyłką, policz limit 10 000 zł i ryzyko kary z art. 106ni. Bezpłatnie, bez rejestracji, w Twojej przeglądarce.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/pl-ksef/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#12306b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faktura Lab">
+<meta property="og:title" content="KSeF 2.0 od 1 stycznia 2027 — test obowiązku i walidator XML FA(3)">
+<meta property="og:description" content="Twój termin, kontrola pliku FA(3) i limit 10 000 zł — w jednej minucie, bez wysyłania danych na serwer.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/pl-ksef/">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312306b'/%3E%3Ctext x='32' y='45' font-size='32' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"KSeF 2.0 — test obowiązku i walidator XML FA(3)",
+  "url":"https://jwrkh0943-ctrl.github.io/pl-ksef/",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Dowolna przeglądarka",
+  "browserRequirements":"JavaScript",
+  "inLanguage":"pl-PL",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"},
+  "description":"Test obowiązku wystawiania faktur w KSeF 2.0, kontrola struktury XML FA(3), kalkulator limitu 10 000 zł i ryzyka kary z art. 106ni — bez wysyłania danych na serwer."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Faktura Lab","item":"https://jwrkh0943-ctrl.github.io/pl-ksef/"},
+    {"@type":"ListItem","position":2,"name":"KSeF 2.0 — test i walidator FA(3)","item":"https://jwrkh0943-ctrl.github.io/pl-ksef/#walidator"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Od kiedy KSeF obowiązuje wszystkich przedsiębiorców?","acceptedAnswer":{"@type":"Answer","text":"Od 1 stycznia 2027 r. Obowiązek wystawiania faktur w KSeF obejmie ostatnią grupę: firmy, których sprzedaż dokumentowana fakturami nie przekracza 10 000 zł brutto miesięcznie, oraz przedsiębiorców wystawiających dotąd paragony fiskalne z NIP nabywcy do 450 zł."}},
+    {"@type":"Question","name":"Czy limit 10 000 zł liczy się od netto czy od brutto?","acceptedAnswer":{"@type":"Answer","text":"Od kwoty brutto, czyli wraz z VAT. Liczy się suma wartości wszystkich faktur, które podatnik byłby zobowiązany wystawić w KSeF w danym miesiącu. Nie wlicza się faktur dla osób fizycznych nieprowadzących działalności, sprzedaży zarejestrowanej na kasie fiskalnej ani paragonów z NIP do 450 zł."}},
+    {"@type":"Question","name":"Czy kary z art. 106ni już obowiązują?","acceptedAnswer":{"@type":"Answer","text":"W obowiązującej ustawie kary mają być stosowane od 1 stycznia 2027 r. Nowelizacja przyjęta przez Sejm 6 listopada 2026 r. i przez Senat 26 listopada 2026 r. przesuwa ich nakładanie do 31 grudnia 2027 r., ale do 3 grudnia 2026 r. czekała na podpis prezydenta. Do momentu publikacji w Dzienniku Ustaw planuj wdrożenie tak, jakby kary obowiązywały od stycznia."}},
+    {"@type":"Question","name":"Czy podatnik zwolniony z VAT musi wysyłać faktury do KSeF?","acceptedAnswer":{"@type":"Answer","text":"Tak. Obowiązek dotyczy każdego podatnika, który wystawia fakturę — także zwolnionego z VAT. Od 1 stycznia 2027 r. dotyczy to również firm z limitem 10 000 zł. Kara za fakturę poza KSeF wynosi wtedy do 18,7% kwoty należności ogółem, bo faktura nie wykazuje VAT."}},
+    {"@type":"Question","name":"Czym różni się numer KSeF od numeru faktury?","acceptedAnswer":{"@type":"Answer","text":"Numer faktury (pole P_2 w XML) nadaje sam sprzedawca w swojej numeracji. Numer KSeF nadaje system po przyjęciu e-faktury — ma 35 znaków, jest zwracany w UPO i nie jest elementem pliku XML. W tytule przelewu podaje się numer KSeF, a nie numer własny faktury."}},
+    {"@type":"Question","name":"Czy walidator zastępuje walidację XSD i wysyłkę do KSeF?","acceptedAnswer":{"@type":"Answer","text":"Nie. Narzędzie wyłapuje typowe błędy, które powodują odrzucenie pliku lub pytania od księgowości: brak pól obowiązkowych, zły NIP, niezgodne sumy, brak Adnotacji. Pełną kontrolę wykonuje walidacja względem schematu XSD FA(3) i sam system KSeF."}},
+    {"@type":"Question","name":"Czy mój plik XML jest gdzieś wysyłany?","acceptedAnswer":{"@type":"Answer","text":"Nie. Plik jest czytany w pamięci przeglądarki i znika po zamknięciu karty. Nie ma serwera, konta ani kopii. Ładuje się tylko anonimowa analityka Google Analytics 4 ze zanonimizowanym adresem IP."}}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">F</span> Faktura Lab</a>
+    <nav class="topnav" aria-label="Główna nawigacja">
+      <a href="#test">Test obowiązku</a>
+      <a href="#walidator">Walidator FA(3)</a>
+      <a href="#limit">Limit 10 000 zł</a>
+      <a href="#kary">Kary</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="badge"><span class="dot" aria-hidden="true"></span> <span id="heroCountdown">Do 1 stycznia 2027</span> · aktualizacja 3 grudnia 2026</span>
+    <h1>KSeF 2.0 bez niespodzianek:<br><em>test obowiązku w minutę</em> i kontrola XML FA(3) przed wysyłką</h1>
+    <p class="lead">
+      Od 1 stycznia 2027 r. KSeF obejmuje wszystkich przedsiębiorców — także tych z limitem
+      10 000 zł miesięcznie, podatników zwolnionych z VAT i firmy, które dotąd wystawiały
+      paragony z NIP. Poniżej sprawdzisz swój termin, znajdziesz błędy w pliku FA(3)
+      i policzysz, ile może kosztować faktura poza systemem. Wszystko liczy się w Twojej przeglądarce.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>1.01.2027</b><span>obowiązek dla wszystkich, w tym mikro i zwolnionych z VAT</span></div>
+      <div class="stat"><b>35 znaków</b><span>ma numer KSeF, który od 2027 r. podajesz w tytule przelewu</span></div>
+      <div class="stat"><b>do 100% VAT</b><span>maksymalna kara z art. 106ni (odroczenie do 31.12.2027 czeka na podpis)</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 1. TEST OBOWIĄZKU ============ -->
+  <section class="section" id="test">
+    <div class="sec-head">
+      <h2>1. Test obowiązku: od kiedy wystawiasz faktury w KSeF?</h2>
+      <p class="sub">Trzy pytania. Wynik zmienia się od razu, bez wysyłania formularza.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="field">
+          <label for="s2024">Sprzedaż w 2024 r. wraz z VAT</label>
+          <select id="s2024">
+            <option value="under200">200 mln zł lub mniej</option>
+            <option value="over200">powyżej 200 mln zł</option>
+            <option value="new">firma powstała po 2024 r. / brak sprzedaży</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="monthly">Sprzedaż dokumentowana fakturami w miesiącu (brutto)</label>
+          <select id="monthly">
+            <option value="over10k">ponad 10 000 zł</option>
+            <option value="under10k">10 000 zł lub mniej</option>
+            <option value="receipts">wystawiam tylko paragony dla osób fizycznych</option>
+          </select>
+          <p class="hint">Liczy się suma faktur, które w danym miesiącu trafiłyby do KSeF. Paragony bez NIP i sprzedaż z kasy fiskalnej się nie wliczają.</p>
+        </div>
+        <div class="field">
+          <label for="vatStatus">Status podatnika</label>
+          <select id="vatStatus">
+            <option value="active">czynny podatnik VAT</option>
+            <option value="exempt">zwolniony z VAT</option>
+            <option value="cash">kasa fiskalna, sprzedaż głównie B2C</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="b2b" checked> Wystawiam faktury dla firm (B2B)</label>
+        <p class="hint">Płatności B2B to drugi obowiązek od 1 stycznia 2027 r. — numer KSeF w tytule przelewu.</p>
+      </div>
+
+      <div class="card result-card" id="testResult" data-report>
+        <div class="verdict" id="verdictBox">
+          <span class="v-label">Twój termin</span>
+          <strong id="verdictDate">1 stycznia 2027</strong>
+          <span id="verdictDays" class="v-days">—</span>
+        </div>
+        <p id="verdictWhy" class="v-why"></p>
+        <h3 class="mini-h">Co to oznacza w praktyce</h3>
+        <ul class="checklist" id="todoList"></ul>
+        <p class="small" id="testFootnote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. WALIDATOR ============ -->
+  <section class="section" id="walidator">
+    <div class="sec-head">
+      <h2>2. Walidator XML FA(3): czy plik przejdzie w KSeF?</h2>
+      <p class="sub">Wklej XML albo wczytaj plik. Sprawdzamy strukturę FA(3), NIP, sumy, Adnotacje i wiersze faktury — bez wysyłania pliku na serwer.</p>
+    </div>
+
+    <div class="checker-grid">
+      <div class="card panel">
+        <div class="field">
+          <label for="xmlInput">Plik XML faktury</label>
+          <textarea id="xmlInput" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;Faktura xmlns=&quot;http://crd.gov.pl/wzor/2025/06/25/13775/&quot;&gt; …"></textarea>
+        </div>
+        <div class="row-actions">
+          <label class="btn btn-ghost file-btn" for="xmlFile">Wczytaj plik .xml
+            <input type="file" id="xmlFile" accept=".xml,text/xml,application/xml">
+          </label>
+          <button class="btn btn-primary" id="runCheck" type="button">Sprawdź XML</button>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-quiet" id="loadSample" type="button">Wstaw poprawny przykład</button>
+          <button class="btn btn-quiet" id="loadBad" type="button">Wstaw przykład z błędami</button>
+          <button class="btn btn-quiet" id="clearXml" type="button">Wyczyść</button>
+        </div>
+        <p class="hint">Obsługiwany jest XML struktury logicznej FA(3) — obowiązującej od 1 lutego 2026 r. Pliki FA(2) oznaczamy jako nieaktualne.</p>
+      </div>
+
+      <div class="card panel" id="checkResult">
+        <div class="res-head">
+          <div>
+            <h3 id="resTitle">Wynik kontroli</h3>
+            <p class="sub" id="resSub">Wklej plik i naciśnij „Sprawdź XML”.</p>
+          </div>
+          <div class="score" id="resScore" hidden><b id="resErr">0</b><span>błędów</span><b id="resWarn">0</b><span>ostrzeżeń</span></div>
+        </div>
+        <ul class="res-list" id="resList"></ul>
+        <div class="callout warn" id="resCaveat" hidden>
+          <span class="ci" aria-hidden="true">!</span>
+          <div>To kontrola struktury i logiki, a nie pełna walidacja XSD. Plik może przejść tutaj, a mimo to zostać odrzucony przez KSeF z powodu reguł krzyżowych albo nieaktualnej wersji schematu.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. LIMIT ============ -->
+  <section class="section" id="limit">
+    <div class="sec-head">
+      <h2>3. Kalkulator limitu 10 000 zł</h2>
+      <p class="sub">Limit obowiązuje do 31 grudnia 2026 r. i liczy się od kwot brutto w każdym miesiącu osobno. Od stycznia 2027 r. znika.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <table class="limit-table">
+          <thead><tr><th>Faktura</th><th>Kwota brutto (zł)</th><th></th></tr></thead>
+          <tbody id="limitRows"></tbody>
+        </table>
+        <button class="btn btn-quiet" id="addRow" type="button">+ Dodaj fakturę</button>
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="limitApplies" checked> Dotyczy mnie limit 10 000 zł (jestem w grupie najmniejszych)</label>
+        <p class="hint">Nie wliczaj: faktur dla osób fizycznych nieprowadzących działalności, sprzedaży z kasy fiskalnej w raporcie dobowym ani paragonów z NIP do 450 zł.</p>
+      </div>
+      <div class="card result-card" id="limitResult" data-report>
+        <div class="verdict" id="limitVerdict">
+          <span class="v-label">Suma faktur w miesiącu</span>
+          <strong id="limitSum">0,00 zł</strong>
+          <span id="limitLeft" class="v-days">z 10 000 zł</span>
+        </div>
+        <div class="bar"><span id="limitBar"></span></div>
+        <p id="limitText" class="v-why"></p>
+        <ul class="checklist" id="limitTodo"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. KARY ============ -->
+  <section class="section" id="kary">
+    <div class="sec-head">
+      <h2>4. Ile może kosztować faktura poza KSeF?</h2>
+      <p class="sub">Górna granica kary z art. 106ni ustawy o VAT. Organ może wymierzyć karę niższą — to maksimum, nie stawka.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="field">
+          <label for="penNetto">Kwota netto faktury (zł)</label>
+          <input type="number" id="penNetto" value="10000" min="0" step="0.01" inputmode="decimal">
+        </div>
+        <div class="field">
+          <label for="penRate">Stawka VAT na fakturze</label>
+          <select id="penRate">
+            <option value="23">23%</option>
+            <option value="8">8%</option>
+            <option value="5">5%</option>
+            <option value="0">0% (np. eksport, WDT)</option>
+            <option value="zw">zwolniona z VAT (bez kwoty podatku)</option>
+          </select>
+        </div>
+        <p class="hint">Przy fakturze bez wykazanego VAT podstawą kary jest 18,7% kwoty należności ogółem, a nie stawka podatku.</p>
+      </div>
+      <div class="card result-card" id="penResult" data-report>
+        <div class="kpis">
+          <div><span>VAT na fakturze</span><b id="penVat">2 300,00 zł</b></div>
+          <div><span>Kwota brutto</span><b id="penGross">12 300,00 zł</b></div>
+        </div>
+        <div class="verdict err" style="margin-top:14px">
+          <span class="v-label">Maksymalna kara z art. 106ni</span>
+          <strong id="penMax">2 300,00 zł</strong>
+          <span id="penBase" class="v-days">100% VAT z faktury</span>
+        </div>
+        <p class="v-why" id="penNote"></p>
+        <ul class="checklist">
+          <li>Kary z art. 106ni mają być nakładane od 1 stycznia 2027 r. Nowelizacja przesuwająca je do 31 grudnia 2027 r. czekała 3 grudnia 2026 r. na podpis prezydenta.</li>
+          <li>Kara nie jest automatyczna — nakłada ją naczelnik urzędu skarbowego decyzją, po ustaleniu stanu faktycznego.</li>
+          <li>Brak kary nie oznacza braku ryzyka: faktura bez numeru KSeF blokuje kontrahentowi odliczenie i płatność z numerem KSeF.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. NUMER KSEF ============ -->
+  <section class="section" id="numer">
+    <div class="sec-head">
+      <h2>5. Numer KSeF w tytule przelewu</h2>
+      <p class="sub">Od 1 stycznia 2027 r. czynny podatnik VAT płacący przelewem za e-fakturę podaje numer KSeF lub identyfikator zbiorczy. Sprawdź format, zanim wpiszesz go w banku.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="field">
+          <label for="ksefNumber">Numer KSeF lub identyfikator zbiorczy</label>
+          <input type="text" id="ksefNumber" placeholder="5265877635-20261203-1A2B3C4D5E6F-7A" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="checkNumber" type="button">Sprawdź numer</button>
+          <button class="btn btn-quiet" id="clearNumber" type="button">Wyczyść</button>
+        </div>
+        <div class="callout" style="margin-top:14px">
+          <span class="ci" aria-hidden="true">i</span>
+          <div><b>Numer KSeF</b> (35 znaków): NIP-8 cyfr daty-12 znaków-2 znaki sumy kontrolnej. <b>Identyfikator zbiorczy</b>: NIP-IZ rok i miesiąc-12 znaków-2 znaki, np. <code>5265877635-IZ202612-1A2B3C4D5E6F-7A</code>.</div>
+        </div>
+      </div>
+      <div class="card result-card" id="numberResult">
+        <div class="verdict" id="numVerdict">
+          <span class="v-label">Wynik</span>
+          <strong id="numTitle">Czekam na numer</strong>
+          <span id="numKind" class="v-days"></span>
+        </div>
+        <ul class="checklist" id="numParts"></ul>
+        <p class="small">Sumy kontrolnej nie da się policzyć w przeglądarce — weryfikuje ją KSeF i bank. Tutaj sprawdzamy strukturę, NIP i datę.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. KALENDARZ ============ -->
+  <section class="section prose" id="kalendarz">
+    <h2>Kalendarz wdrożenia KSeF 2.0</h2>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Data</th><th>Kogo dotyczy</th><th>Co się zmienia</th></tr></thead>
+        <tbody>
+          <tr><td>1 lutego 2026</td><td>Sprzedaż w 2024 r. powyżej 200 mln zł</td><td><span class="flag done">Minęło</span> Obowiązkowe wystawianie faktur w KSeF; wszyscy podatnicy VAT odbierają faktury przez KSeF</td></tr>
+          <tr><td>1 kwietnia 2026</td><td>Pozostali przedsiębiorcy poza limitem 10 000 zł</td><td><span class="flag done">Minęło</span> Obowiązkowe wystawianie faktur w systemie</td></tr>
+          <tr><td>31 grudnia 2026</td><td>Firmy z limitem 10 000 zł, paragony z NIP do 450 zł</td><td><span class="flag soon">Za 28 dni</span> Koniec okresu przejściowego — fakturę wystawiasz już tylko w KSeF</td></tr>
+          <tr><td>1 stycznia 2027</td><td>Wszyscy przedsiębiorcy, także zwolnieni z VAT i kasa fiskalna</td><td><span class="flag soon">Za 29 dni</span> Pełny KSeF 2.0 + numer KSeF lub identyfikator zbiorczy w tytule przelewu</td></tr>
+          <tr><td>31 grudnia 2027</td><td>Wszyscy</td><td><span class="flag">Projekt</span> Koniec odroczenia kar z art. 106ni — nowela czeka na podpis prezydenta</td></tr>
+          <tr><td>1 stycznia 2028</td><td>Wszyscy</td><td><span class="flag">Projekt</span> Kara za fakturę poza KSeF: do 100% VAT albo 18,7% kwoty brutto</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Źródła: ksef.podatki.gov.pl (etapy wdrożenia, struktura FA(3), numer KSeF i identyfikator zbiorczy), gov.pl/web/kas — komunikaty z 16.09.2026 i 16.11.2026, Sejm druk 3245 (uchwalony 6.11.2026, Senat 26.11.2026). Stan na 3 grudnia 2026.</p>
+  </section>
+
+  <!-- ============ 7. FA(3) ============ -->
+  <section class="section prose" id="fa3">
+    <h2>Co musi zawierać plik FA(3)</h2>
+    <p>Struktura logiczna FA(3) obowiązuje od 1 lutego 2026 r. i zastąpiła FA(2). Plik to XML w przestrzeni nazw <code>http://crd.gov.pl/wzor/2025/06/25/13775/</code>, z korzeniem <code>Faktura</code> i czterema obowiązkowymi elementami: <code>Naglowek</code>, <code>Podmiot1</code> (sprzedawca), <code>Podmiot2</code> (nabywca) i <code>Fa</code>.</p>
+    <pre class="code"><code>&lt;Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/"&gt;
+  &lt;Naglowek&gt;
+    &lt;KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E"&gt;FA&lt;/KodFormularza&gt;
+    &lt;WariantFormularza&gt;3&lt;/WariantFormularza&gt;
+    &lt;DataWytworzeniaFa&gt;2026-12-03T09:15:00Z&lt;/DataWytworzeniaFa&gt;
+  &lt;/Naglowek&gt;
+  &lt;Podmiot1&gt; … NIP, nazwa, adres sprzedawcy … &lt;/Podmiot1&gt;
+  &lt;Podmiot2&gt; … NIP nabywcy, nazwa, adres, JST, GV … &lt;/Podmiot2&gt;
+  &lt;Fa&gt;
+    &lt;KodWaluty&gt;PLN&lt;/KodWaluty&gt;
+    &lt;P_1&gt;2026-12-03&lt;/P_1&gt;          &lt;!-- data wystawienia --&gt;
+    &lt;P_2&gt;FV/2026/12/001&lt;/P_2&gt;     &lt;!-- numer własny faktury --&gt;
+    &lt;P_13_1&gt;1000.00&lt;/P_13_1&gt;      &lt;!-- netto w stawce 23% --&gt;
+    &lt;P_14_1&gt;230.00&lt;/P_14_1&gt;       &lt;!-- VAT w stawce 23% --&gt;
+    &lt;P_15&gt;1230.00&lt;/P_15&gt;          &lt;!-- kwota należności ogółem --&gt;
+    &lt;Adnotacje&gt; … 8 pól, m.in. P_16–P_18A, Zwolnienie, PMarzy … &lt;/Adnotacje&gt;
+    &lt;RodzajFaktury&gt;VAT&lt;/RodzajFaktury&gt;
+    &lt;FaWiersz&gt; … P_7, P_8B, P_9A, P_11, P_12 … &lt;/FaWiersz&gt;
+  &lt;/Fa&gt;
+&lt;/Faktura&gt;</code></pre>
+    <p class="small">Najczęstsze przyczyny odrzucenia: brak pól <code>JST</code> i <code>GV</code> w <code>Podmiot2</code>, niekompletne <code>Adnotacje</code>, suma <code>P_13_x</code> i <code>P_14_x</code> niezgodna z <code>P_15</code>, brak <code>RodzajFaktury</code> oraz data w <code>DataWytworzeniaFa</code> bez znacznika UTC.</p>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq">
+    <h2>Najczęstsze pytania</h2>
+    <details>
+      <summary>Mam firmę, która wystawia jedną fakturę na 3 000 zł miesięcznie. Od kiedy KSeF?</summary>
+      <p>Od 1 stycznia 2027 r. Do 31 grudnia 2026 r. korzystasz z limitu 10 000 zł brutto miesięcznie i możesz wystawiać faktury poza KSeF. Od stycznia limit znika — fakturę wystawiasz w systemie i podajesz numer KSeF w przelewie, jeśli płacisz kontrahentowi będącemu czynnym podatnikiem VAT.</p>
+    </details>
+    <details>
+      <summary>Czy paragon z NIP do 450 zł to faktura?</summary>
+      <p>Dotąd paragon z NIP nabywcy do 450 zł uznawano za fakturę uproszczoną. Od 1 stycznia 2027 r. takie dokumenty też muszą być wystawiane w KSeF — paragon nie zastąpi już e-faktury.</p>
+    </details>
+    <details>
+      <summary>Jestem zwolniony z VAT. Czy mnie to dotyczy?</summary>
+      <p>Tak, jeśli wystawiasz faktury. Obowiązek obejmuje wszystkich podatników, także zwolnionych. Kara liczy się wtedy od kwoty należności ogółem (do 18,7%), bo faktura nie wykazuje VAT.</p>
+    </details>
+    <details>
+      <summary>Czy kary naprawdę będą odroczone?</summary>
+      <p>Rząd zapowiedział odroczenie 16 września 2026 r. Sejm uchwalił nowelizację 6 listopada, Senat przyjął bez poprawek 26 listopada. Do 3 grudnia 2026 r. ustawa nie została opublikowana w Dzienniku Ustaw — obowiązuje więc termin 1 stycznia 2027 r. Planuj wdrożenie jak na styczeń, a odroczenie traktuj jako margines.</p>
+    </details>
+    <details>
+      <summary>Wysyłam fakturę po terminie. Co z numerem KSeF?</summary>
+      <p>Fakturę wystawioną w trybie offline24 lub w czasie awarii przesyła się do KSeF w wymaganym terminie. Numer KSeF dostajesz po przyjęciu — w UPO. Płatności za faktury z awarii, których nie wprowadzono do systemu, nie obejmuje obowiązek podawania numeru w przelewie.</p>
+    </details>
+    <details>
+      <summary>Czy mogę sprawdzić plik, zanim wyślę go do KSeF?</summary>
+      <p>Tak i warto. Kontrola przed wysyłką oszczędza czas, bo odrzucony plik trzeba poprawić i wysłać ponownie. Nasz walidator sprawdza ok. 20 reguł: pola obowiązkowe, NIP, sumy, Adnotacje, wiersze i daty.</p>
+    </details>
+  </section>
+
+  <!-- ============ KIT CTA ============ -->
+  <section class="section" id="kit">
+    <div class="cta-card">
+      <span class="pill">Zestaw dla mikroprzedsiębiorcy · 19 $</span>
+      <h3>KSeF 2027 — gotowy start w jeden wieczór</h3>
+      <p>Checklista wdrożenia, arkusz limitu 10 000 zł, SOP wpisywania numeru KSeF w przelewie i szablon XML FA(3) z 24-punktową kontrolą przed wysyłką. Wszystko po polsku, do wydruku i do Excela.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://7118239603124.gumroad.com" target="_blank" rel="noopener sponsored" data-aff="gumroad">Zobacz zestawy w sklepie</a>
+        <a class="btn btn-ghost" href="https://www.make.com/en/register?pc=rkh0943" target="_blank" rel="noopener sponsored" data-aff="make">Automatyzacja faktur w Make</a>
+      </div>
+      <p class="disclosure">Zestaw KSeF 2027 trafia do sprzedaży dziś wieczorem — do tego czasu link prowadzi do sklepu z pozostałymi zestawami. Linki afiliacyjne: subskrypcja Make przez nasz link może dać nam prowizję, bez dodatkowego kosztu dla Ciebie.</p>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Zobacz też</h2>
+    <div class="kpis kpis-links">
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/de-rechner/xrechnung-checker.html" hreflang="de"><span>Niemcy · XRechnung</span><b>Kontrola XML i terminy 2027/2028 →</b></a>
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/fr-calc/factur-x-checker.html" hreflang="fr"><span>Francja · Factur-X</span><b>XML i nowe obowiązkowe pola →</b></a>
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/es-calc/verifactu-checker.html" hreflang="es"><span>Hiszpania · Verifactu</span><b>Skrót SHA-256 i kod QR →</b></a>
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/" hreflang="en"><span>UE · CBAM i EUDR</span><b>Kalkulator i walidator GeoJSON →</b></a>
+    </div>
+    <p class="small">Faktura Lab to niezależne narzędzie i nie jest powiązane z Ministerstwem Finansów ani Krajową Administracją Skarbową. Kontrole są orientacyjne, zaktualizowane 3 grudnia 2026 r.; nie stanowią porady podatkowej.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Narzędzia</h4>
+        <ul>
+          <li><a href="#test">Test obowiązku KSeF</a></li>
+          <li><a href="#walidator">Walidator XML FA(3)</a></li>
+          <li><a href="#limit">Limit 10 000 zł</a></li>
+          <li><a href="#kary">Kary z art. 106ni</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Inne darmowe narzędzia</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/" hreflang="ko">Tools Lab — wszystkie narzędzia</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (niemiecki)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Chiffre Lab (francuski)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/es-calc/" hreflang="es">Cifra Lab (hiszpański)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/" hreflang="ja">手取り計算ラボ (japoński)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ta strona</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Prywatność</a></li>
+          <li><a href="sitemap.xml">Mapa strony</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Faktura Lab · Dane sprawdzone 3 grudnia 2026 r. Bez konta i bez serwera: Twoje pliki nie opuszczają przeglądarki.</p>
+    <p class="legal">Kwoty i terminy orientacyjne, bez wartości porady podatkowej, księgowej lub prawnej.</p>
+  </div>
+</footer>
+
+<script type="text/plain" id="sampleXml"><?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaFa>2026-12-03T09:15:00Z</DataWytworzeniaFa>
+    <SystemInfo>Faktura Lab - przyklad</SystemInfo>
+  </Naglowek>
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>5265877635</NIP>
+      <Nazwa>Studio Przykladowe Anna Kowalska</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Przykladowa 12, 00-001 Warszawa</AdresL1>
+    </Adres>
+  </Podmiot1>
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>7010001453</NIP>
+      <Nazwa>Klient Testowy sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Testowa 8, 00-002 Warszawa</AdresL1>
+    </Adres>
+    <JST>2</JST>
+    <GV>2</GV>
+  </Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2026-12-03</P_1>
+    <P_2>FV/2026/12/001</P_2>
+    <P_6>2026-12-02</P_6>
+    <P_13_1>1000.00</P_13_1>
+    <P_14_1>230.00</P_14_1>
+    <P_15>1230.00</P_15>
+    <Adnotacje>
+      <P_16>2</P_16>
+      <P_17>2</P_17>
+      <P_18>2</P_18>
+      <P_18A>2</P_18A>
+      <Zwolnienie>
+        <P_19N>1</P_19N>
+      </Zwolnienie>
+      <NoweSrodkiTransportu>
+        <P_22N>1</P_22N>
+      </NoweSrodkiTransportu>
+      <P_23>2</P_23>
+      <PMarzy>
+        <P_PMarzyN>1</P_PMarzyN>
+      </PMarzy>
+    </Adnotacje>
+    <RodzajFaktury>VAT</RodzajFaktury>
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Usluga konsultacyjna</P_7>
+      <P_8A>godz.</P_8A>
+      <P_8B>10</P_8B>
+      <P_9A>100.00</P_9A>
+      <P_11>1000.00</P_11>
+      <P_12>23</P_12>
+    </FaWiersz>
+    <Platnosc>
+      <FormaPlatnosci>6</FormaPlatnosci>
+      <TerminPlatnosci>
+        <Termin>2026-12-17</Termin>
+      </TerminPlatnosci>
+    </Platnosc>
+  </Fa>
+</Faktura></script>
+
+<script type="text/plain" id="badXml"><?xml version="1.0" encoding="UTF-8"?>
+<Faktura xmlns="http://crd.gov.pl/wzor/2025/06/25/13775/">
+  <Naglowek>
+    <KodFormularza kodSystemowy="FA (2)" wersjaSchemy="1-0E">FA</KodFormularza>
+    <WariantFormularza>3</WariantFormularza>
+    <DataWytworzeniaFa>2026-12-03 09:15</DataWytworzeniaFa>
+  </Naglowek>
+  <Podmiot1>
+    <DaneIdentyfikacyjne>
+      <NIP>1234567890</NIP>
+      <Nazwa>Studio Przykladowe</Nazwa>
+    </DaneIdentyfikacyjne>
+    <Adres>
+      <KodKraju>PL</KodKraju>
+      <AdresL1>ul. Przykladowa 12, 00-001 Warszawa</AdresL1>
+    </Adres>
+  </Podmiot1>
+  <Podmiot2>
+    <DaneIdentyfikacyjne>
+      <NIP>7010001453</NIP>
+      <Nazwa>Klient Testowy sp. z o.o.</Nazwa>
+    </DaneIdentyfikacyjne>
+  </Podmiot2>
+  <Fa>
+    <KodWaluty>PLN</KodWaluty>
+    <P_1>2026-12-03</P_1>
+    <P_2>FV/2026/12/002</P_2>
+    <P_13_1>1000.00</P_13_1>
+    <P_14_1>230.00</P_14_1>
+    <P_15>1500.00</P_15>
+    <FaWiersz>
+      <NrWierszaFa>1</NrWierszaFa>
+      <P_7>Usluga konsultacyjna</P_7>
+      <P_11>1200.00</P_11>
+      <P_12>23%</P_12>
+    </FaWiersz>
+  </Fa>
+</Faktura></script>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var plnFmt = new Intl.NumberFormat('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function pln(n) { return plnFmt.format(isFinite(n) ? n : 0) + ' zł'; }
+  function num(s) {
+    if (s === null || s === undefined) { return NaN; }
+    var t = String(s).replace(/\u00a0|\s/g, '').replace(',', '.');
+    if (!t) { return NaN; }
+    return parseFloat(t);
+  }
+  function daysTo(iso) {
+    var target = new Date(iso + 'T00:00:00');
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    return Math.round((target - now) / 86400000);
+  }
+  function dayWord(n) {
+    if (n === 1) { return 'dzień'; }
+    return 'dni';
+  }
+  function plDate(iso) {
+    var p = iso.split('-');
+    return parseInt(p[2], 10) + ' ' + ['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'][parseInt(p[1],10)-1] + ' ' + p[0];
+  }
+
+  /* ---------- countdown in hero ---------- */
+  (function () {
+    var d = daysTo('2027-01-01');
+    var el = $('heroCountdown');
+    if (el) {
+      el.textContent = d > 0 ? ('Do 1 stycznia 2027: ' + d + ' ' + dayWord(d)) : 'Obowiązek KSeF 2.0 obowiązuje';
+    }
+  })();
+
+  /* =====================================================================
+     1. TEST OBOWIĄZKU
+     ===================================================================== */
+  function runTest() {
+    var s2024 = $('s2024').value;
+    var monthly = $('monthly').value;
+    var status = $('vatStatus').value;
+    var b2b = $('b2b').checked;
+
+    var start, why, band;
+    if (s2024 === 'over200') {
+      start = '2026-02-01';
+      band = 'duży podatnik';
+      why = 'W 2024 r. sprzedaż z VAT przekroczyła 200 mln zł, więc obowiązek wystawiania faktur w KSeF obejmuje Cię od 1 lutego 2026 r.';
+    } else if (monthly === 'under10k') {
+      start = '2027-01-01';
+      band = 'limit 10 000 zł';
+      why = 'Miesięczna sprzedaż dokumentowana fakturami nie przekracza 10 000 zł brutto, więc korzystasz z okresu przejściowego do 31 grudnia 2026 r. Od 1 stycznia 2027 r. limit znika.';
+    } else if (monthly === 'receipts') {
+      start = '2027-01-01';
+      band = 'paragony / kasa fiskalna';
+      why = 'Wystawiasz głównie paragony. Od 1 stycznia 2027 r. fakturą w KSeF musi być także paragon z NIP nabywcy do 450 zł, który dotąd uznawano za fakturę uproszczoną.';
+    } else {
+      start = '2026-04-01';
+      band = 'pozostali podatnicy';
+      why = 'Nie przekraczasz 200 mln zł sprzedaży i wystawiasz faktury na więcej niż 10 000 zł brutto miesięcznie, więc obowiązek wystawiania faktur w KSeF obejmuje Cię od 1 kwietnia 2026 r.';
+    }
+
+    var d = daysTo(start);
+    var dateEl = $('verdictDate');
+    var daysEl = $('verdictDays');
+    var box = $('verdictBox');
+
+    dateEl.textContent = plDate(start);
+    if (d > 0) {
+      daysEl.textContent = 'za ' + d + ' ' + dayWord(d);
+      box.className = 'verdict warn';
+    } else if (d === 0) {
+      daysEl.textContent = 'od dziś';
+      box.className = 'verdict err';
+    } else {
+      daysEl.textContent = 'obowiązek trwa (' + Math.abs(d) + ' ' + dayWord(Math.abs(d)) + ' temu)';
+      box.className = 'verdict err';
+    }
+    $('verdictWhy').textContent = why;
+
+    var todo = [];
+    if (d <= 0) {
+      todo.push('Wystawiasz faktury w KSeF — sprawdź, czy każda ma status przyjęcia i numer KSeF z UPO.');
+      todo.push('Fakturę poza systemem możesz wystawić tylko w ustawowych wyjątkach (np. B2C bez NIP, faktury zagraniczne).');
+    } else {
+      todo.push('Do 31 grudnia 2026 r. możesz jeszcze wystawiać faktury poza KSeF, jeśli obejmuje Cię limit 10 000 zł brutto miesięcznie.');
+      todo.push('Wybierz program do faktur zintegrowany z KSeF albo Aplikację Podatnika i nadaj uprawnienia księgowości.');
+    }
+    if (status === 'active') {
+      todo.push('Odbieranie faktur przez KSeF: obowiązek od 1 lutego 2026 r. — niezależnie od etapu wystawiania.');
+    } else if (status === 'exempt') {
+      todo.push('Jako podatnik zwolniony z VAT też wystawiasz faktury w KSeF od 1 stycznia 2027 r.; kara liczy się od 18,7% kwoty brutto.');
+    } else {
+      todo.push('Sprzedaż na kasie fiskalnej dla osób fizycznych nadal może być paragonem, ale faktura na żądanie nabywcy idzie do KSeF.');
+    }
+    if (b2b) {
+      todo.push('Od 1 stycznia 2027 r. w tytule przelewu za e-fakturę podajesz numer KSeF lub identyfikator zbiorczy (płatności B2B, MPP).');
+    } else {
+      todo.push('Jeśli zaczniesz płacić kontrahentom za e-faktury, od 1 stycznia 2027 r. wpisujesz numer KSeF w tytule przelewu.');
+    }
+    todo.push('Kary z art. 106ni: do 100% VAT albo 18,7% kwoty brutto. Nowela przesuwająca je do 31.12.2027 czekała 3.12.2026 na podpis prezydenta.');
+
+    var ul = $('todoList');
+    ul.innerHTML = '';
+    todo.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+
+    $('testFootnote').textContent = 'Grupa: ' + band + ' · Stan prawny 3 grudnia 2026 r. To nie jest porada podatkowa — przy nietypowej sytuacji (grupa VAT, oddział zagraniczny, faktury do UE) potwierdź termin u księgowego.';
+  }
+  ['s2024', 'monthly', 'vatStatus', 'b2b'].forEach(function (id) {
+    $(id).addEventListener('change', runTest);
+  });
+  runTest();
+
+  /* =====================================================================
+     2. WALIDATOR FA(3)
+     ===================================================================== */
+  var NS_FA3 = 'http://crd.gov.pl/wzor/2025/06/25/13775/';
+  var NS_FA2 = 'http://crd.gov.pl/wzor/2023/06/29/12648/';
+  var P12_OK = ['23', '22', '8', '7', '5', '4', '3', '0 KR', '0 WDT', '0 EX', 'zw', 'oo', 'np I', 'np II'];
+  var RODZAJE = ['VAT', 'KOR', 'ZAL', 'ROZ', 'UPR', 'KOR_ZAL', 'KOR_ROZ'];
+
+  function ch(node, name) {
+    if (!node || !node.children) { return null; }
+    for (var i = 0; i < node.children.length; i++) {
+      if (node.children[i].localName === name) { return node.children[i]; }
+    }
+    return null;
+  }
+  function chAll(node, name) {
+    var out = [];
+    if (!node || !node.children) { return out; }
+    for (var i = 0; i < node.children.length; i++) {
+      if (node.children[i].localName === name) { out.push(node.children[i]); }
+    }
+    return out;
+  }
+  function val(node, name) {
+    var c = ch(node, name);
+    return c ? (c.textContent || '').trim() : '';
+  }
+  function deep(node, name) {
+    if (!node) { return []; }
+    return Array.prototype.slice.call(node.getElementsByTagNameNS('*', name));
+  }
+  function nipValid(raw) {
+    var n = String(raw || '').replace(/[\s-]/g, '');
+    if (!/^\d{10}$/.test(n)) { return false; }
+    var w = [6, 5, 7, 2, 3, 4, 5, 6, 7], sum = 0;
+    for (var i = 0; i < 9; i++) { sum += parseInt(n.charAt(i), 10) * w[i]; }
+    var r = sum % 11;
+    return r !== 10 && r === parseInt(n.charAt(9), 10);
+  }
+  function dateOk(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) { return false; }
+    var p = s.split('-');
+    var y = +p[0], m = +p[1], d = +p[2];
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function checkXml(text) {
+    var res = [];
+    function add(level, title, detail) { res.push({ level: level, title: title, detail: detail || '' }); }
+
+    if (!text || !text.trim()) {
+      add('err', 'Brak pliku', 'Wklej XML faktury albo wczytaj plik .xml.');
+      return res;
+    }
+    var doc;
+    try {
+      doc = new DOMParser().parseFromString(text, 'application/xml');
+    } catch (e) {
+      add('err', 'Nie udało się odczytać XML', String(e && e.message || e));
+      return res;
+    }
+    var perr = doc.getElementsByTagName('parsererror');
+    if (perr && perr.length) {
+      add('err', 'Błąd składni XML', (perr[0].textContent || '').replace(/\s+/g, ' ').slice(0, 240));
+      return res;
+    }
+
+    var root = doc.documentElement;
+    if (!root || root.localName !== 'Faktura') {
+      add('err', 'Zły element główny', 'Korzeń dokumentu musi nazywać się Faktura (jest: ' + (root ? root.localName : 'brak') + ').');
+      return res;
+    }
+    add('ok', 'XML jest poprawny składniowo', 'Korzeń: Faktura.');
+
+    var ns = root.namespaceURI || '';
+    if (ns === NS_FA3) {
+      add('ok', 'Przestrzeń nazw FA(3)', NS_FA3);
+    } else if (ns === NS_FA2) {
+      add('err', 'To struktura FA(2)', 'Od 1 lutego 2026 r. obowiązuje FA(3) — przestrzeń nazw ' + NS_FA3 + '. Plik FA(2) zostanie odrzucony.');
+    } else if (!ns) {
+      add('err', 'Brak przestrzeni nazw', 'Dodaj xmlns="' + NS_FA3 + '" w elemencie Faktura.');
+    } else {
+      add('err', 'Nieznana przestrzeń nazw', ns + ' — oczekiwana ' + NS_FA3);
+    }
+
+    /* --- Naglowek --- */
+    var nag = ch(root, 'Naglowek');
+    if (!nag) {
+      add('err', 'Brak Naglowek', 'Element Naglowek jest obowiązkowy.');
+    } else {
+      var kf = ch(nag, 'KodFormularza');
+      var kodSys = kf ? kf.getAttribute('kodSystemowy') : '';
+      var wersja = kf ? kf.getAttribute('wersjaSchemy') : '';
+      if (!kf) {
+        add('err', 'Brak KodFormularza', 'Wymagany element Naglowek/KodFormularza.');
+      } else {
+        if (kodSys === 'FA (3)') {
+          add('ok', 'KodFormularza: FA (3)', '');
+        } else {
+          add('err', 'Zły kodSystemowy', 'Oczekiwane kodSystemowy="FA (3)", jest "' + kodSys + '".');
+        }
+        if (wersja === '1-0E') {
+          add('ok', 'wersjaSchemy: 1-0E', '');
+        } else {
+          add('warn', 'Inna wersja schematu', 'wersjaSchemy="' + wersja + '" — sprawdź, czy KSeF przyjmuje tę wersję (obecna: 1-0E).');
+        }
+        if ((kf.textContent || '').trim() !== 'FA') {
+          add('warn', 'Treść KodFormularza', 'Oczekiwane "FA", jest "' + (kf.textContent || '').trim() + '".');
+        }
+      }
+      var wf = val(nag, 'WariantFormularza');
+      if (wf === '3') {
+        add('ok', 'WariantFormularza = 3', '');
+      } else if (wf) {
+        add('err', 'Zły WariantFormularza', 'Oczekiwane 3, jest "' + wf + '".');
+      } else {
+        add('err', 'Brak WariantFormularza', 'Pole obowiązkowe, wartość 3.');
+      }
+      var dw = val(nag, 'DataWytworzeniaFa');
+      if (!dw) {
+        add('err', 'Brak DataWytworzeniaFa', 'Data wytworzenia XML jest obowiązkowa.');
+      } else if (!/T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(dw)) {
+        add('err', 'Data bez czasu UTC', '"' + dw + '" — wymagany format ISO 8601 z godziną i strefą, np. 2026-12-03T09:15:00Z.');
+      } else {
+        add('ok', 'DataWytworzeniaFa w formacie ISO z czasem', dw);
+      }
+    }
+
+    /* --- Podmiot1 --- */
+    var p1 = ch(root, 'Podmiot1');
+    var sellerNip = '';
+    if (!p1) {
+      add('err', 'Brak Podmiot1', 'Dane sprzedawcy są obowiązkowe.');
+    } else {
+      var d1 = ch(p1, 'DaneIdentyfikacyjne');
+      sellerNip = val(d1, 'NIP');
+      if (!d1) {
+        add('err', 'Brak DaneIdentyfikacyjne sprzedawcy', 'Podmiot1/DaneIdentyfikacyjne jest wymagany.');
+      } else {
+        if (!sellerNip) {
+          add('err', 'Brak NIP sprzedawcy', 'Podmiot1/DaneIdentyfikacyjne/NIP jest obowiązkowy.');
+        } else if (nipValid(sellerNip)) {
+          add('ok', 'NIP sprzedawcy poprawny', sellerNip);
+        } else {
+          add('err', 'Niepoprawny NIP sprzedawcy', '"' + sellerNip + '" nie przechodzi sumy kontrolnej.');
+        }
+        if (!val(d1, 'Nazwa')) {
+          add('err', 'Brak nazwy sprzedawcy', 'Pole Nazwa jest obowiązkowe.');
+        }
+      }
+      var a1 = ch(p1, 'Adres');
+      if (!a1) {
+        add('err', 'Brak adresu sprzedawcy', 'Podmiot1/Adres jest obowiązkowy.');
+      } else {
+        if (!/^[A-Z]{2}$/.test(val(a1, 'KodKraju'))) {
+          add('err', 'Zły KodKraju sprzedawcy', 'Oczekiwany dwuliterowy kod kraju, np. PL.');
+        }
+        if (!val(a1, 'AdresL1')) {
+          add('err', 'Brak AdresL1 sprzedawcy', 'Ulica i numer są obowiązkowe.');
+        }
+      }
+    }
+
+    /* --- Podmiot2 --- */
+    var p2 = ch(root, 'Podmiot2');
+    var buyerNip = '';
+    if (!p2) {
+      add('err', 'Brak Podmiot2', 'Dane nabywcy są obowiązkowe.');
+    } else {
+      var d2 = ch(p2, 'DaneIdentyfikacyjne');
+      if (!d2) {
+        add('err', 'Brak DaneIdentyfikacyjne nabywcy', 'Podmiot2/DaneIdentyfikacyjne jest wymagany.');
+      } else {
+        buyerNip = val(d2, 'NIP');
+        var kodUE = val(d2, 'KodUE'), nrVatUE = val(d2, 'NrVatUE');
+        var kodKraju = val(d2, 'KodKraju'), nrID = val(d2, 'NrID');
+        var brakID = val(d2, 'BrakID');
+        if (buyerNip) {
+          if (nipValid(buyerNip)) {
+            add('ok', 'NIP nabywcy poprawny', buyerNip);
+          } else {
+            add('err', 'Niepoprawny NIP nabywcy', '"' + buyerNip + '" nie przechodzi sumy kontrolnej.');
+          }
+        } else if (kodUE && nrVatUE) {
+          add('ok', 'Nabywca z UE', kodUE + ' ' + nrVatUE);
+        } else if (kodKraju && nrID) {
+          add('ok', 'Nabywca zagraniczny', kodKraju + ' ' + nrID);
+        } else if (brakID === '1') {
+          add('ok', 'Nabywca bez identyfikatora (BrakID=1)', 'Faktura B2C — dopuszczalne.');
+        } else {
+          add('err', 'Brak identyfikatora nabywcy', 'Wypełnij NIP, KodUE+NrVatUE, KodKraju+NrID albo BrakID=1.');
+        }
+      }
+      if ((sellerNip && buyerNip) && sellerNip.replace(/\D/g, '') === buyerNip.replace(/\D/g, '')) {
+        add('err', 'Sprzedawca i nabywca mają ten sam NIP', 'Sprawdź, czy nie wystawiasz faktury sam sobie.');
+      }
+      var jst = val(p2, 'JST'), gv = val(p2, 'GV');
+      if (jst === '1' || jst === '2') {
+        add('ok', 'JST = ' + jst, '');
+      } else {
+        add('err', 'Brak lub zły JST', 'W FA(3) pole JST jest obowiązkowe: 1 — faktura dla jednostki podrzędnej JST, 2 — nie dotyczy.');
+      }
+      if (gv === '1' || gv === '2') {
+        add('ok', 'GV = ' + gv, '');
+      } else {
+        add('err', 'Brak lub zły GV', 'W FA(3) pole GV jest obowiązkowe: 1 — członek grupy VAT, 2 — nie dotyczy.');
+      }
+      if (!ch(p2, 'Adres')) {
+        add('warn', 'Brak adresu nabywcy', 'Dopuszczalne tylko przy fakturze uproszczonej (art. 106e ust. 5 pkt 3 ustawy o VAT).');
+      }
+    }
+
+    /* --- Fa --- */
+    var fa = ch(root, 'Fa');
+    if (!fa) {
+      add('err', 'Brak elementu Fa', 'Dane faktury są obowiązkowe.');
+      return res;
+    }
+    var wal = val(fa, 'KodWaluty');
+    if (/^[A-Z]{3}$/.test(wal)) {
+      add('ok', 'Waluta: ' + wal, '');
+    } else {
+      add('err', 'Zły KodWaluty', 'Oczekiwany trzyliterowy kod ISO 4217, np. PLN.');
+    }
+
+    var p1d = val(fa, 'P_1');
+    if (!p1d) {
+      add('err', 'Brak P_1 (data wystawienia)', 'Pole obowiązkowe.');
+    } else if (!dateOk(p1d)) {
+      add('err', 'Zła data P_1', '"' + p1d + '" — wymagany format RRRR-MM-DD.');
+    } else {
+      var today = new Date(); today.setHours(0, 0, 0, 0);
+      if (new Date(p1d + 'T00:00:00') > today) {
+        add('warn', 'P_1 jest datą przyszłą', 'Data wystawienia ' + p1d + ' jeszcze nie nadeszła.');
+      } else {
+        add('ok', 'Data wystawienia P_1', p1d);
+      }
+    }
+
+    var p2n = val(fa, 'P_2');
+    if (!p2n) {
+      add('err', 'Brak P_2 (numer faktury)', 'Numer własny faktury jest obowiązkowy.');
+    } else if (p2n.length > 256) {
+      add('err', 'P_2 za długi', p2n.length + ' znaków — limit to 256.');
+    } else {
+      add('ok', 'Numer faktury P_2', p2n);
+    }
+
+    var netSum = 0, vatSum = 0, netCount = 0;
+    for (var i = 1; i <= 11; i++) {
+      var nv = num(val(fa, 'P_13_' + i));
+      if (!isNaN(nv)) { netSum += nv; netCount++; }
+      var vv = num(val(fa, 'P_14_' + i));
+      if (!isNaN(vv)) { vatSum += vv; }
+    }
+    ['P_13_6_1','P_13_6_2','P_13_6_3','P_13_7','P_13_8','P_13_9','P_13_10','P_13_11'].forEach(function (f) {
+      var x = num(val(fa, f));
+      if (!isNaN(x)) { netSum += x; netCount++; }
+    });
+    if (!netCount) {
+      add('err', 'Brak pól P_13_x', 'Nie znaleziono żadnej wartości netto w podziale na stawki (P_13_1…P_13_11).');
+    } else {
+      add('ok', 'Stawki netto znalezione', (netCount === 1 ? '1 pole P_13_x' : netCount + ' pól P_13_x') + ', suma ' + pln(netSum) + '.');
+    }
+
+    var p15 = num(val(fa, 'P_15'));
+    if (isNaN(p15)) {
+      add('err', 'Brak P_15 (kwota należności ogółem)', 'Pole obowiązkowe.');
+    } else if (netCount && Math.abs((netSum + vatSum) - p15) > 0.02) {
+      add('err', 'Niezgodne sumy faktury', 'P_13_x + P_14_x = ' + pln(netSum + vatSum) + ', a P_15 = ' + pln(p15) + '.');
+    } else {
+      add('ok', 'Sumy netto + VAT zgadzają się z P_15', pln(p15));
+    }
+
+    var ad = ch(fa, 'Adnotacje');
+    if (!ad) {
+      add('err', 'Brak Adnotacje', 'W FA(3) element Adnotacje jest obowiązkowy.');
+    } else {
+      var need = ['P_16', 'P_17', 'P_18', 'P_18A', 'Zwolnienie', 'NoweSrodkiTransportu', 'P_23', 'PMarzy'];
+      var missing = need.filter(function (n) { return !ch(ad, n); });
+      if (missing.length) {
+        add('err', 'Niekompletne Adnotacje', 'Brakuje: ' + missing.join(', ') + '.');
+      } else {
+        add('ok', 'Adnotacje kompletne', 'Wszystkie 8 pól obecne.');
+        if (ch(ad, 'Zwolnienie') && !ch(ch(ad, 'Zwolnienie'), 'P_19N') && !ch(ch(ad, 'Zwolnienie'), 'P_19')) {
+          add('err', 'Zwolnienie bez P_19/P_19N', 'Wypełnij P_19 z podstawą prawną albo P_19N=1.');
+        }
+      }
+    }
+
+    var rodzaj = val(fa, 'RodzajFaktury');
+    if (!rodzaj) {
+      add('err', 'Brak RodzajFaktury', 'W FA(3) pole obowiązkowe: VAT, KOR, ZAL, ROZ, UPR, KOR_ZAL lub KOR_ROZ.');
+    } else if (RODZAJE.indexOf(rodzaj) === -1) {
+      add('err', 'Zły RodzajFaktury', '"' + rodzaj + '" nie występuje w schemacie FA(3).');
+    } else {
+      add('ok', 'RodzajFaktury: ' + rodzaj, '');
+    }
+
+    var rows = chAll(fa, 'FaWiersz');
+    var rowNet = 0, rowNetCount = 0;
+    if (!rows.length) {
+      if (rodzaj === 'ZAL' || rodzaj === 'ROZ' || rodzaj === 'UPR') {
+        add('warn', 'Brak pozycji FaWiersz', 'Dla rodzaju ' + (rodzaj || '?') + ' pozycje mogą być w innych sekcjach — sprawdź schemat.');
+      } else {
+        add('err', 'Brak pozycji faktury', 'Dodaj co najmniej jeden FaWiersz.');
+      }
+    } else {
+      if (rows.length > 10000) {
+        add('err', 'Za dużo pozycji', rows.length + ' wierszy — limit to 10 000.');
+      }
+      var badRate = [], noP11 = 0, noNr = 0;
+      rows.forEach(function (r, idx) {
+        var nr = val(r, 'NrWierszaFa');
+        if (!nr) { noNr++; }
+        var v11 = num(val(r, 'P_11'));
+        if (isNaN(v11)) { noP11++; } else { rowNet += v11; rowNetCount++; }
+        var rate = val(r, 'P_12');
+        if (!rate) {
+          badRate.push('wiersz ' + (nr || idx + 1) + ': brak P_12');
+        } else if (P12_OK.indexOf(rate) === -1) {
+          badRate.push('wiersz ' + (nr || idx + 1) + ': "' + rate + '"');
+        }
+      });
+      if (noNr) { add('warn', 'Brak NrWierszaFa', noNr + (noNr === 1 ? ' wiersz' : ' wierszy') + ' bez numeru pozycji.'); }
+      if (noP11) { add('err', 'Brak P_11 w pozycji', noP11 + (noP11 === 1 ? ' wiersz' : ' wierszy') + ' bez wartości netto.'); }
+      if (badRate.length) {
+        add('err', 'Zła stawka P_12', badRate.slice(0, 5).join(' · ') + (badRate.length > 5 ? ' …' : '') + '. Dozwolone: ' + P12_OK.join(', ') + '.');
+      } else {
+        add('ok', 'Stawki VAT w pozycjach poprawne', rows.length === 1 ? '1 wiersz.' : rows.length + ' wierszy.');
+      }
+      if (rowNetCount && netCount && Math.abs(rowNet - netSum) > 0.05) {
+        add('err', 'Suma pozycji != suma stawek', 'FaWiersz/P_11 = ' + pln(rowNet) + ', P_13_x = ' + pln(netSum) + '.');
+      } else if (rowNetCount && netCount) {
+        add('ok', 'Suma pozycji zgadza się z P_13_x', pln(rowNet));
+      }
+      if (p15 < 0 && rodzaj !== 'KOR' && rodzaj !== 'KOR_ZAL' && rodzaj !== 'KOR_ROZ') {
+        add('warn', 'Ujemna kwota P_15', 'Faktura inna niż korygująca zwykle nie ma ujemnej kwoty należności.');
+      }
+    }
+
+    if (!ch(fa, 'P_6') && !ch(fa, 'OkresFa') && !ch(fa, 'ZaliczkaCzesciowa')) {
+      add('warn', 'Brak daty sprzedaży', 'Dodaj P_6, OkresFa albo ZaliczkaCzesciowa — data dostawy lub wykonania usługi.');
+    }
+
+    return res;
+  }
+
+  function renderResult(res, fileName) {
+    var list = $('resList');
+    list.innerHTML = '';
+    var err = res.filter(function (r) { return r.level === 'err'; }).length;
+    var warn = res.filter(function (r) { return r.level === 'warn'; }).length;
+    var ok = res.filter(function (r) { return r.level === 'ok'; }).length;
+
+    $('resScore').hidden = false;
+    $('resErr').textContent = err;
+    $('resWarn').textContent = warn;
+
+    var title, cls;
+    if (err) {
+      title = 'Plik ma błędy — KSeF go odrzuci';
+      cls = 'bad';
+    } else if (warn) {
+      title = 'Plik wygląda poprawnie, są ostrzeżenia';
+      cls = 'warn';
+    } else {
+      title = 'Plik wygląda poprawnie';
+      cls = 'good';
+    }
+    $('resTitle').textContent = title;
+    $('resTitle').className = 'res-' + cls;
+    $('resSub').textContent = (fileName ? fileName + ' · ' : '') + ok + ' sprawdzeń OK · ' + warn + ' ostrzeżeń · ' + err + ' błędów';
+
+    res.forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'res-item ' + r.level;
+      var icon = r.level === 'err' ? '✕' : r.level === 'warn' ? '!' : '✓';
+      li.innerHTML = '<span class="ri" aria-hidden="true">' + icon + '</span><div><b>' +
+        r.title.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) +
+        '</b>' + (r.detail ? '<span>' + r.detail.replace(/[<>&]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;' })[c]; }) + '</span>' : '') + '</div>';
+      list.appendChild(li);
+    });
+    $('resCaveat').hidden = false;
+  }
+
+  function runXmlCheck() {
+    var text = $('xmlInput').value;
+    renderResult(checkXml(text), '');
+  }
+
+  $('runCheck').addEventListener('click', runXmlCheck);
+  $('loadSample').addEventListener('click', function () {
+    $('xmlInput').value = $('sampleXml').textContent.trim();
+    runXmlCheck();
+  });
+  $('loadBad').addEventListener('click', function () {
+    $('xmlInput').value = $('badXml').textContent.trim();
+    runXmlCheck();
+  });
+  $('clearXml').addEventListener('click', function () {
+    $('xmlInput').value = '';
+    $('resList').innerHTML = '';
+    $('resTitle').textContent = 'Wynik kontroli';
+    $('resTitle').className = '';
+    $('resSub').textContent = 'Wklej plik i naciśnij „Sprawdź XML”.';
+    $('resScore').hidden = true;
+    $('resCaveat').hidden = true;
+  });
+  $('xmlFile').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) { return; }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      $('xmlInput').value = ev.target.result;
+      renderResult(checkXml(ev.target.result), f.name);
+    };
+    reader.readAsText(f, 'UTF-8');
+  });
+
+  /* =====================================================================
+     3. LIMIT 10 000 ZŁ
+     ===================================================================== */
+  var rowId = 0;
+  function addLimitRow(v) {
+    rowId++;
+    var tr = document.createElement('tr');
+    var label = 'F' + rowId;
+    tr.innerHTML = '<td>' + label + '</td><td><input type="number" min="0" step="0.01" inputmode="decimal" value="' + (v || '') + '" aria-label="Kwota brutto faktury ' + label + '"></td>' +
+      '<td><button class="del" type="button" aria-label="Usuń fakturę ' + label + '">✕</button></td>';
+    var input = tr.querySelector('input');
+    var del = tr.querySelector('.del');
+    input.addEventListener('input', calcLimit);
+    del.addEventListener('click', function () { tr.remove(); calcLimit(); });
+    $('limitRows').appendChild(tr);
+    calcLimit();
+  }
+  function calcLimit() {
+    var sum = 0;
+    Array.prototype.forEach.call($('limitRows').querySelectorAll('input'), function (i) {
+      var v = num(i.value);
+      if (!isNaN(v)) { sum += v; }
+    });
+    var applies = $('limitApplies').checked;
+    $('limitSum').textContent = pln(sum);
+    $('limitLeft').textContent = sum <= 10000 ? ('pozostało ' + pln(10000 - sum)) : ('przekroczono o ' + pln(sum - 10000));
+    var pct = Math.min(100, (sum / 10000) * 100);
+    var bar = $('limitBar');
+    bar.style.width = pct + '%';
+    bar.className = sum > 10000 ? 'over' : '';
+
+    var text = '', todo = [];
+    if (!applies) {
+      $('limitVerdict').className = 'verdict';
+      text = 'Limit 10 000 zł Cię nie dotyczy — obowiązek wystawiania faktur w KSeF obejmuje Cię od 1 kwietnia 2026 r. (albo od 1 lutego 2026 r., jeśli przekroczyłeś 200 mln zł sprzedaży w 2024 r.).';
+      todo.push('Sprawdź swój termin testem obowiązku w sekcji 1.');
+      todo.push('Od 1 stycznia 2027 r. limitu nie ma — wszystkie faktury idą do KSeF.');
+    } else if (sum > 10000) {
+      $('limitVerdict').className = 'verdict err';
+      text = 'Przekraczasz limit 10 000 zł brutto w tym miesiącu. Faktury, które przekraczają limit, musisz wystawić w KSeF.';
+      todo.push('Sprawdź, czy suma obejmuje tylko faktury, które trafiłyby do KSeF — bez paragonów bez NIP i sprzedaży z kasy.');
+      todo.push('Jeśli limit jest przekroczony, od 1 kwietnia 2026 r. wystawiasz faktury w systemie.');
+      todo.push('Od 1 stycznia 2027 r. limit znika całkowicie.');
+    } else {
+      $('limitVerdict').className = 'verdict good';
+      text = 'Mieścisz się w limicie 10 000 zł brutto. Do 31 grudnia 2026 r. możesz wystawić te faktury poza KSeF (papierowo lub elektronicznie).';
+      todo.push('Pamiętaj, że limit liczy się w każdym miesiącu od nowa.');
+      todo.push('Od 1 stycznia 2027 r. i tak wystawiasz fakturę w KSeF — zaplanuj program do faktur już teraz.');
+    }
+    $('limitText').textContent = text;
+    var ul = $('limitTodo');
+    ul.innerHTML = '';
+    todo.forEach(function (t) {
+      var li = document.createElement('li');
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+  }
+  $('addRow').addEventListener('click', function () { addLimitRow(''); });
+  $('limitApplies').addEventListener('change', calcLimit);
+  addLimitRow(4500);
+  addLimitRow(3300);
+
+  /* =====================================================================
+     4. KARY
+     ===================================================================== */
+  function calcPenalty() {
+    var netto = num($('penNetto').value);
+    if (isNaN(netto) || netto < 0) { netto = 0; }
+    var rate = $('penRate').value;
+    var vat = 0, gross;
+    if (rate === 'zw') {
+      vat = 0;
+      gross = netto;
+    } else {
+      vat = netto * (parseFloat(rate) / 100);
+      gross = netto + vat;
+    }
+    var max = vat > 0 ? vat : gross * 0.187;
+    $('penVat').textContent = pln(vat);
+    $('penGross').textContent = pln(gross);
+    $('penMax').textContent = pln(max);
+    $('penBase').textContent = vat > 0 ? '100% VAT z faktury' : '18,7% kwoty należności ogółem';
+    $('penNote').textContent = vat > 0
+      ? 'Faktura wykazuje VAT, więc górna granica kary to cały podatek z faktury (' + pln(vat) + '). Karę nakłada naczelnik urzędu skarbowego decyzją — to maksimum, nie automat.'
+      : 'Faktura nie wykazuje VAT, więc podstawą jest 18,7% kwoty brutto (' + pln(gross) + '). To mechanizm sankcyjny, a nie stawka podatku.';
+  }
+  $('penNetto').addEventListener('input', calcPenalty);
+  $('penRate').addEventListener('change', calcPenalty);
+  calcPenalty();
+
+  /* =====================================================================
+     5. NUMER KSEF
+     ===================================================================== */
+  function checkNumber() {
+    var raw = ($('ksefNumber').value || '').trim().toUpperCase();
+    var m = /^(\d{10})-(\d{8})-([0-9A-F]{12})-([0-9A-F]{2})$/.exec(raw);
+    var iz = /^(\d{10})-IZ(\d{4})(\d{2})-([0-9A-F]{12})-([0-9A-F]{2})$/.exec(raw);
+    var box = $('numVerdict');
+    var ul = $('numParts');
+    ul.innerHTML = '';
+
+    function part(label, value) {
+      var li = document.createElement('li');
+      li.textContent = label + ': ' + value;
+      ul.appendChild(li);
+    }
+
+    if (!raw) {
+      box.className = 'verdict';
+      $('numTitle').textContent = 'Czekam na numer';
+      $('numKind').textContent = '';
+      return;
+    }
+
+    if (m) {
+      var nip = m[1], date = m[2];
+      var isDate = dateOk(date.slice(0, 4) + '-' + date.slice(4, 6) + '-' + date.slice(6, 8));
+      if (!nipValid(nip) || !isDate) {
+        box.className = 'verdict err';
+        $('numTitle').textContent = 'Numer nieprawidłowy';
+        $('numKind').textContent = '';
+        part('NIP', nip + (nipValid(nip) ? ' — suma kontrolna OK' : ' — suma kontrolna NIE zgadza się'));
+        part('Data', date + (isDate ? '' : ' — nieprawidłowa data'));
+        if (raw.length !== 35) { part('Długość', raw.length + ' znaków (powinno być 35)'); }
+        return;
+      }
+      box.className = 'verdict good';
+      $('numTitle').textContent = 'Format numeru KSeF poprawny';
+      $('numKind').textContent = '35 znaków';
+      part('NIP sprzedawcy', nip + ' — suma kontrolna OK');
+      part('Data wystawienia', date.slice(6, 8) + '.' + date.slice(4, 6) + '.' + date.slice(0, 4));
+      part('Część techniczna', m[3]);
+      part('Suma kontrolna', m[4] + ' — weryfikuje KSeF / bank');
+      var li = document.createElement('li');
+      li.className = 'note';
+      li.textContent = 'W tytule przelewu podajesz ten numer, a nie numer własny faktury (P_2).';
+      ul.appendChild(li);
+      return;
+    }
+
+    if (iz) {
+      var nip2 = iz[1], y = iz[2], mo = iz[3];
+      var monthOk = parseInt(mo, 10) >= 1 && parseInt(mo, 10) <= 12 && parseInt(y, 10) >= 2020;
+      if (!nipValid(nip2) || !monthOk) {
+        box.className = 'verdict err';
+        $('numTitle').textContent = 'Identyfikator nieprawidłowy';
+        $('numKind').textContent = '';
+        part('NIP', nip2 + (nipValid(nip2) ? ' — OK' : ' — suma kontrolna NIE zgadza się'));
+        if (!monthOk) { part('Rok i miesiąc', y + '-' + mo + ' — nieprawidłowe'); }
+        return;
+      }
+      box.className = 'verdict good';
+      $('numTitle').textContent = 'Format identyfikatora zbiorczego poprawny';
+      $('numKind').textContent = '35 znaków';
+      part('NIP generującego', nip2 + ' — suma kontrolna OK');
+      part('Rok i miesiąc', mo + '.' + y);
+      part('Część techniczna', iz[4]);
+      part('Suma kontrolna', iz[5] + ' — weryfikuje KSeF / bank');
+      var li2 = document.createElement('li');
+      li2.className = 'note';
+      li2.textContent = 'Identyfikator zbiorczy obejmuje co najmniej dwie faktury tego samego sprzedawcy — maksymalnie 500 numerów KSeF.';
+      ul.appendChild(li2);
+      return;
+    }
+
+    box.className = 'verdict err';
+    $('numTitle').textContent = 'Zły format';
+    $('numKind').textContent = raw.length + ' znaków';
+    part('Oczekiwany format', 'NNNNNNNNNN-RRRRMMDD-XXXXXXXXXXXX-YY (35 znaków)');
+    part('Oczekiwany identyfikator zbiorczy', 'NNNNNNNNNN-IZRRRRMM-XXXXXXXXXXXX-YY');
+  }
+  $('checkNumber').addEventListener('click', checkNumber);
+  $('clearNumber').addEventListener('click', function () {
+    $('ksefNumber').value = '';
+    $('numParts').innerHTML = '';
+    $('numVerdict').className = 'verdict';
+    $('numTitle').textContent = 'Czekam na numer';
+    $('numKind').textContent = '';
+  });
+
+  /* ---------- deep link samples for QA / sharing ---------- */
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('sample') === 'ok') {
+      $('xmlInput').value = $('sampleXml').textContent.trim();
+      runXmlCheck();
+      setTimeout(function () { $('checkResult').scrollIntoView({ block: 'start' }); }, 250);
+    } else if (qs.get('sample') === 'bad') {
+      $('xmlInput').value = $('badXml').textContent.trim();
+      runXmlCheck();
+      setTimeout(function () { $('checkResult').scrollIntoView({ block: 'start' }); }, 250);
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="pl" data-report-title="KSeF 2.0 — wynik kontroli" data-report-target="#checkResult" data-cta-href="https://jwrkh0943-ctrl.github.io/pl-ksef/#kit" data-cta-label="Zestaw KSeF 2027" data-cta-note="19 $ · checklisty i szablon FA(3)"></script>
+</body>
+</html>
