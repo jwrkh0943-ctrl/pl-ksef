@@ -231,6 +231,8 @@ table.srctbl td:first-child{white-space:nowrap;font-weight:700;color:var(--navy)
   .card{padding:16px}
   .hero{padding-top:30px}
   .btn{padding:10px 12px;font-size:13.2px}
+  .badge{flex-wrap:wrap;align-items:flex-start;line-height:1.4;gap:6px;font-size:11.8px;padding:7px 11px}
+  .badge .dot{margin-top:5px}
 }
 @media print{
   .top,.site-footer,.cta-card,.row-actions,.file-btn{display:none !important}
