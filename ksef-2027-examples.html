@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Cztery rachunki na KSeF: limit 10 000 zł, kara z art. 106ni, próg 450 zł i test obowiązku</title>
+<meta name="description" content="Krok po kroku: kiedy miesięczny limit 10 000 zł brutto przestaje chronić, ile wynosi maksymalna kara przy 23%, 8% i fakturze zwolnionej, dlaczego paragon z NIP na 620 zł przestaje być fakturą i jak wygląda test obowiązku na trzech firmach.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12306b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312306b'/%3E%3Ctext x='32' y='45' font-size='32' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* guide pages: minimal additions, safe on every subsite */
+.g-hero{padding:34px 0 6px}
+.g-hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;letter-spacing:-.02em;margin:.28em 0 .4em}
+.g-hero .lede{font-size:17px;line-height:1.62;max-width:62ch}
+.g-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.g-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;display:inline-block}
+.g-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.g-nav a{display:inline-block;font-size:13px;font-weight:650;text-decoration:none;border:1px solid rgba(128,128,128,.4);border-radius:999px;padding:7px 13px;color:inherit}
+.g-nav a[aria-current="page"]{background:rgba(128,128,128,.14);font-weight:800}
+.g-sec{padding:26px 0 8px;border-top:1px solid rgba(128,128,128,.22);margin-top:26px}
+.g-sec h2{font-size:clamp(21px,3vw,27px);line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+.g-sec h3{font-size:17.5px;margin:1.5em 0 .4em}
+.g-sec p,.g-sec li{line-height:1.72;font-size:16px}
+.g-sec p{margin:.7em 0}
+.g-prose{max-width:74ch}
+.g-tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.g-tbl th,.g-tbl td{border:1px solid rgba(128,128,128,.32);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
+.g-tbl th{background:rgba(128,128,128,.10);font-weight:750}
+.g-tbl td.r,.g-tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.g-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.g-note{border-left:4px solid currentColor;background:rgba(128,128,128,.07);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0;font-size:15px;line-height:1.65}
+.g-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.g-kv>div{border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:12px 14px}
+.g-kv .t{font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.g-kv .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.g-kv .n{font-size:12.5px;opacity:.8;margin-top:3px;line-height:1.45}
+.g-faq detail,.g-faq details{border-bottom:1px solid rgba(128,128,128,.25);padding:12px 0}
+.g-faq summary{font-weight:700;cursor:pointer;font-size:16px;line-height:1.45}
+.g-faq details p{margin:.55em 0 0;font-size:15.5px;line-height:1.68}
+.g-src{list-style:none;padding:0;margin:12px 0}
+.g-src li{padding:9px 0 9px 0;border-bottom:1px dashed rgba(128,128,128,.3);font-size:14.5px;line-height:1.6}
+.g-src a{word-break:break-word}
+.g-small{font-size:13px;line-height:1.6;opacity:.82}
+.g-cta{display:inline-block;margin:6px 8px 0 0;padding:11px 18px;border-radius:999px;background:currentColor;text-decoration:none;font-weight:750;font-size:15px}
+.g-cta span{color:#fff;mix-blend-mode:normal}
+.g-step{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.g-step>li{position:relative;padding:0 0 14px 42px;counter-increment:s;font-size:15.5px;line-height:1.65}
+.g-step>li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.g-calc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:9px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;margin:14px 0}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">F</span> Faktura Lab</a>
+    <nav class="topnav" aria-label="Główna nawigacja">
+      <a href="./#test">Test obowiązku</a>
+      <a href="./#walidator">Walidator FA(3)</a>
+      <a href="./#limit">Limit 10 000 zł</a>
+      <a href="./#kary">Kary</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+<div class="wrap">
+<section class="g-hero">
+  <span class="g-eyebrow"><span class="dot"></span>Polska · Przykłady obliczeń · 7 grudnia 2026</span>
+  <h1>Cztery rachunki na KSeF</h1>
+  <p class="lede">KSeF nie jest kalkulatorem podatku — jest systemem terminów i progów. Dlatego „przykład obliczeniowy" oznacza tu cztery rachunki, które firmy faktycznie robią w grudniu: limit miesięczny, wysokość kary, próg paragonu i test obowiązku. Liczby są te same, które zwraca <a href="./">test na stronie głównej</a>.</p>
+  <nav class="g-nav" aria-label="Strony poradnika">
+    <a href="./">Test i walidator</a>
+    <a href="./ksef-2027-guide.html">Poradnik</a>
+    <a href="./ksef-2027-examples.html" aria-current="page">Przykłady obliczeń</a>
+    <a href="./ksef-2027-faq.html">Pytania</a>
+  </nav>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Rachunek 1 — limit 10 000 zł brutto w jednym miesiącu</h2>
+  <p>Firma wystawiła w listopadzie 2026 r. trzy faktury: 4 200 zł, 3 800 zł i 1 700 zł brutto.</p>
+  <ol class="g-step">
+    <li><b>Suma miesiąca.</b> 4 200 + 3 800 + 1 700 = <b>9 700 zł brutto</b>.</li>
+    <li><b>Porównanie z progiem.</b> 9 700 zł ≤ 10 000 zł — wyjątek przejściowy obejmuje cały miesiąc. Faktury mogły zostać wystawione poza KSeF.</li>
+    <li><b>Zapas do progu.</b> 10 000 − 9 700 = <b>300 zł</b>. To cała przestrzeń, jaka została w listopadzie.</li>
+    <li><b>Czwarta faktura na 500 zł.</b> Suma rośnie do <b>10 200 zł</b> — próg przekroczony. Wyjątek nie obejmuje tego miesiąca, więc faktury z tego miesiąca powinny być w KSeF. Nie „od następnej faktury", ale od całości sprzedaży udokumentowanej fakturami w listopadzie.</li>
+  </ol>
+  <p>Od 1 stycznia 2027 r. ten rachunek przestaje mieć znaczenie: limit znika i nawet 300 zł miesięcznie sprzedaży na fakturach oznacza obowiązek KSeF. Dlatego firma, która przez cały 2026 r. mieściła się w limicie i nigdy nie weszła do systemu, ma nie kilka miesięcy, a kilka tygodni na przygotowanie.</p>
+  <div class="g-note"><b>Co się liczy do limitu.</b> Wartość brutto sprzedaży udokumentowanej fakturami wystawionymi w danym miesiącu, u danego podatnika. Faktury na rzecz osób fizycznych nieprowadzących działalności są wyłączone z obowiązku KSeF bez względu na kwotę i nie wliczają się do limitu — to często ratuje mały handel detaliczny.</div>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Rachunek 2 — maksymalna kara za fakturę poza KSeF</h2>
+  <p>Art. 106ni przewiduje karę do <b>100% VAT z faktury</b> albo — gdy faktura nie wykazuje VAT — do <b>18,7% kwoty należności ogółem</b>. Cztery warianty tej samej faktury na 10 000 zł netto:</p>
+  <div class="g-tbl-wrap"><table class="g-tbl">
+    <thead><tr><th>Wariant faktury</th><th class="r">VAT</th><th class="r">Kwota brutto</th><th class="r">Maksymalna kara</th></tr></thead>
+    <tbody>
+      <tr><td>Stawka 23%</td><td class="r">2 300,00 zł</td><td class="r">12 300,00 zł</td><td class="r">2 300,00 zł</td></tr>
+      <tr><td>Stawka 8%</td><td class="r">800,00 zł</td><td class="r">10 800,00 zł</td><td class="r">800,00 zł</td></tr>
+      <tr><td>Stawka 5%</td><td class="r">500,00 zł</td><td class="r">10 500,00 zł</td><td class="r">500,00 zł</td></tr>
+      <tr><td>Zwolniona z VAT (bez kwoty podatku)</td><td class="r">—</td><td class="r">10 000,00 zł</td><td class="r">1 870,00 zł</td></tr>
+    </tbody>
+  </table></div>
+  <p>Pierwsze trzy wiersze pokazują, dlaczego stawka VAT na fakturze zmienia ekspozycję: kara liczona jest od podatku, nie od obrotu. Czwarty wiersz jest odwrotny — przy fakturze zwolnionej nie ma od czego liczyć 100%, więc wchodzi 18,7% kwoty należności, czyli 10 000 × 18,7% = <b>1 870 zł</b>.</p>
+  <p>I najważniejsze: to <b>górna granica</b>, nie stawka. Organ wymierza karę decyzją administracyjną i może ją obniżyć. Ale nawet dolna widełka przy powtarzającym się braku e-fakturowania jest większa niż koszt porządnego wdrożenia programu do faktur.</p>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Rachunek 3 — paragon z NIP na 620 zł</h2>
+  <p>Klient prowadzący działalność kupuje w grudniu 2026 r. towar za 620 zł brutto i prosi o paragon z NIP. Do 31 grudnia 2026 r. paragon z NIP do 450 zł był uznawany za fakturę uproszczoną — ale 620 zł przekracza ten próg, więc faktura musiała być wystawiona normalnie, a od 1 stycznia 2027 r. musi być wystawiona w KSeF.</p>
+  <ol class="g-step">
+    <li><b>Próg paragonu.</b> 450 zł (albo 100 euro). 620 zł &gt; 450 zł — paragon nie mógł pełnić roli faktury już w 2026 r.</li>
+    <li><b>Od 1 stycznia 2027 r.</b> Paragon z NIP nadal można wydać, ale nie jest fakturą <i>przy żadnej kwocie</i> — także poniżej 450 zł. Faktura dla podatnika VAT powstaje w KSeF.</li>
+    <li><b>Co to znaczy dla kasy.</b> Sprzedaż na kasie dla osób fizycznych pozostaje paragonem. Faktura na żądanie nabywcy — także tego, który przyszedł z paragonem — idzie do KSeF.</li>
+  </ol>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Rachunek 4 — test obowiązku na trzech firmach</h2>
+  <div class="g-tbl-wrap"><table class="g-tbl">
+    <thead><tr><th>Firma</th><th class="r">Sprzedaż 2024 z VAT</th><th class="r">Faktury miesięcznie</th><th>Status</th><th>Data obowiązku</th></tr></thead>
+    <tbody>
+      <tr><td>A — producent</td><td class="r">250 mln zł</td><td class="r">kilkaset</td><td>duży podatnik</td><td>1 lutego 2026</td></tr>
+      <tr><td>B — usługi B2B</td><td class="r">5 mln zł</td><td class="r">40 000 zł</td><td>pozostali podatnicy</td><td>1 kwietnia 2026</td></tr>
+      <tr><td>C — mała pracownia</td><td class="r">800 tys. zł</td><td class="r">8 000 zł</td><td>limit 10 000 zł</td><td>1 stycznia 2027</td></tr>
+    </tbody>
+  </table></div>
+  <p>Test ma dwa pytania w ustalonej kolejności. Najpierw: czy sprzedaż z VAT w 2024 r. przekroczyła 200 mln zł? Jeśli tak, obowiązek jest od 1 lutego 2026 r. i pozostałe pytania nie mają znaczenia. Jeśli nie: czy miesięczna sprzedaż dokumentowana fakturami przekracza 10 000 zł brutto? Jeśli tak — 1 kwietnia 2026 r. Jeśli nie — 1 stycznia 2027 r.</p>
+  <p>Firma C jest tu najciekawsza, bo przez cały 2026 r. mogła w ogóle nie wejść do systemu. Od stycznia 2027 r. musi wystawiać w KSeF każdą fakturę, a jej program do faktur, szablony i uprawnienia dla księgowości muszą być gotowe wcześniej. Ostatnie tygodnie grudnia to nie termin na wybór oprogramowania, ale na test wysyłki i odbiór UPO.</p>
+  <div class="g-note"><b>Osobny przypadek: podatnik zwolniony z VAT.</b> Zwolnienie podmiotowe (limit 240 tys. zł) nie zwalnia z KSeF. Taki podatnik jest objęty obowiązkiem od 1 kwietnia 2026 r., może jednak korzystać z limitu 10 000 zł do końca 2026 r. Od stycznia 2027 r. wystawia faktury w KSeF, nie wykazując VAT — kara liczona jest wtedy od 18,7% kwoty brutto, nie od podatku.</div>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Co z tego wynika w praktyce</h2>
+  <p>Trzy z tych czterech rachunków prowadzą do tej samej daty: 1 stycznia 2027 r. Limit, paragon i powszechność obowiązku przestają się różnić właśnie wtedy. Czwarty — wysokość kary — jest jedynym, który może się jeszcze przesunąć, i tylko jeśli nowelizacja z druku 3245 zostanie podpisana i opublikowana przed końcem roku.</p>
+  <p>Sprawdź własny obowiązek w <a href="./">teście</a>, a po szczegóły terminarza i wyłączeń zajrzyj do <a href="./ksef-2027-guide.html">poradnika</a> lub do <a href="./ksef-2027-faq.html">pytań</a>.</p>
+</section>
+</div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Narzędzia</h4>
+        <ul>
+          <li><a href="#test">Test obowiązku KSeF</a></li>
+          <li><a href="#walidator">Walidator XML FA(3)</a></li>
+          <li><a href="#limit">Limit 10 000 zł</a></li>
+          <li><a href="#kary">Kary z art. 106ni</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Inne darmowe narzędzia</h4>
+        <ul>
+          <li><a href="https://rulecalc.io/" hreflang="ko">Tools Lab — wszystkie narzędzia</a></li>
+          <li><a href="https://rulecalc.io/de-rechner/" hreflang="de">Rechenwerk (niemiecki)</a></li>
+          <li><a href="https://rulecalc.io/fr-calc/" hreflang="fr">Chiffre Lab (francuski)</a></li>
+          <li><a href="https://rulecalc.io/es-calc/" hreflang="es">Cifra Lab (hiszpański)</a></li>
+          <li><a href="https://rulecalc.io/jp-calc/" hreflang="ja">手取り計算ラボ (japoński)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ta strona</h4>
+        <ul>
+          <li><a href="privacy.html">Prywatność</a></li>
+          <li><a href="sitemap.xml">Mapa strony</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Faktura Lab · Dane sprawdzone 3 grudnia 2026 r. Bez konta i bez serwera: Twoje pliki nie opuszczają przeglądarki.</p>
+    <p class="legal">Kwoty i terminy orientacyjne, bez wartości porady podatkowej, księgowej lub prawnej.</p>
+  </div>
+  <nav class="rc-legal" data-rc-legal="1" aria-label="Informacje o serwisie" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">O nas</a> &middot; <a href="https://rulecalc.io/en/terms.html">Regulamin</a> &middot; <a href="https://rulecalc.io/en/contact.html">Kontakt</a></nav>
+</footer>
+</body>
+</html>

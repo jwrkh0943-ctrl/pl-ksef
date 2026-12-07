@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>KSeF 2027: osiem pytań o limit, kary, przelewy i zwolnienie z VAT</title>
+<meta name="description" content="Czy kary już obowiązują? Co z fakturą na 60 zł? Czy trzeba podawać numer KSeF w przelewie? Czy podatnik zwolniony z VAT wystawia faktury w KSeF? Odpowiedzi z odesłaniem do przepisów i dat.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12306b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312306b'/%3E%3Ctext x='32' y='45' font-size='32' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<style>
+/* guide pages: minimal additions, safe on every subsite */
+.g-hero{padding:34px 0 6px}
+.g-hero h1{font-size:clamp(26px,4.4vw,40px);line-height:1.18;letter-spacing:-.02em;margin:.28em 0 .4em}
+.g-hero .lede{font-size:17px;line-height:1.62;max-width:62ch}
+.g-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.g-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.55;display:inline-block}
+.g-nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.g-nav a{display:inline-block;font-size:13px;font-weight:650;text-decoration:none;border:1px solid rgba(128,128,128,.4);border-radius:999px;padding:7px 13px;color:inherit}
+.g-nav a[aria-current="page"]{background:rgba(128,128,128,.14);font-weight:800}
+.g-sec{padding:26px 0 8px;border-top:1px solid rgba(128,128,128,.22);margin-top:26px}
+.g-sec h2{font-size:clamp(21px,3vw,27px);line-height:1.25;letter-spacing:-.01em;margin:0 0 .5em}
+.g-sec h3{font-size:17.5px;margin:1.5em 0 .4em}
+.g-sec p,.g-sec li{line-height:1.72;font-size:16px}
+.g-sec p{margin:.7em 0}
+.g-prose{max-width:74ch}
+.g-tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+.g-tbl th,.g-tbl td{border:1px solid rgba(128,128,128,.32);padding:8px 10px;text-align:left;vertical-align:top;line-height:1.5}
+.g-tbl th{background:rgba(128,128,128,.10);font-weight:750}
+.g-tbl td.r,.g-tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.g-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.g-note{border-left:4px solid currentColor;background:rgba(128,128,128,.07);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0;font-size:15px;line-height:1.65}
+.g-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0}
+.g-kv>div{border:1px solid rgba(128,128,128,.3);border-radius:12px;padding:12px 14px}
+.g-kv .t{font-size:11.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;opacity:.75}
+.g-kv .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.g-kv .n{font-size:12.5px;opacity:.8;margin-top:3px;line-height:1.45}
+.g-faq detail,.g-faq details{border-bottom:1px solid rgba(128,128,128,.25);padding:12px 0}
+.g-faq summary{font-weight:700;cursor:pointer;font-size:16px;line-height:1.45}
+.g-faq details p{margin:.55em 0 0;font-size:15.5px;line-height:1.68}
+.g-src{list-style:none;padding:0;margin:12px 0}
+.g-src li{padding:9px 0 9px 0;border-bottom:1px dashed rgba(128,128,128,.3);font-size:14.5px;line-height:1.6}
+.g-src a{word-break:break-word}
+.g-small{font-size:13px;line-height:1.6;opacity:.82}
+.g-cta{display:inline-block;margin:6px 8px 0 0;padding:11px 18px;border-radius:999px;background:currentColor;text-decoration:none;font-weight:750;font-size:15px}
+.g-cta span{color:#fff;mix-blend-mode:normal}
+.g-step{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.g-step>li{position:relative;padding:0 0 14px 42px;counter-increment:s;font-size:15.5px;line-height:1.65}
+.g-step>li:before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:rgba(128,128,128,.16);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.g-calc{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(128,128,128,.4);border-radius:10px;padding:9px 14px;text-decoration:none;color:inherit;font-weight:700;font-size:15px;margin:14px 0}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">F</span> Faktura Lab</a>
+    <nav class="topnav" aria-label="Główna nawigacja">
+      <a href="./#test">Test obowiązku</a>
+      <a href="./#walidator">Walidator FA(3)</a>
+      <a href="./#limit">Limit 10 000 zł</a>
+      <a href="./#kary">Kary</a>
+      <a href="./#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+<div class="wrap">
+<section class="g-hero">
+  <span class="g-eyebrow"><span class="dot"></span>Polska · Pytania · 7 grudnia 2026</span>
+  <h1>Osiem pytań o limit, kary, przelewy i zwolnienie z VAT</h1>
+  <p class="lede">Pytania, które w grudniu 2026 r. zadają sobie zarówno jednoosobowe firmy, jak i działy finansowe: co naprawdę zmienia się 1 stycznia, a co jest tylko zapowiedzią.</p>
+  <nav class="g-nav" aria-label="Strony poradnika">
+    <a href="./">Test i walidator</a>
+    <a href="./ksef-2027-guide.html">Poradnik</a>
+    <a href="./ksef-2027-examples.html">Przykłady obliczeń</a>
+    <a href="./ksef-2027-faq.html" aria-current="page">Pytania</a>
+  </nav>
+</section>
+
+<section class="g-sec g-prose g-faq" id="faq">
+  <h2>Najczęstsze pytania</h2>
+
+  <details open><summary>Czy kary za błędy w KSeF już obowiązują?</summary>
+    <p>Nie. Okres przejściowy bez kar trwał od 1 lutego do 31 grudnia 2026 r. Od 1 stycznia 2027 r. kary z art. 106ni miałyby obowiązywać na podstawie obecnego tekstu ustawy o VAT, ale Sejm 6 listopada 2026 r. uchwalił nowelizację (druk 3245), która przenosi ich start na 1 stycznia 2028 r. Senat przyjął ją bez poprawek 26 listopada, a 27 listopada trafiła do prezydenta. Do momentu podpisu i publikacji w Dzienniku Ustaw bezpiecznym założeniem jest termin 1 stycznia 2027 r.</p>
+  </details>
+
+  <details><summary>Mam faktury na 60 zł miesięcznie. Czy od 2027 r. naprawdę muszę wchodzić do KSeF?</summary>
+    <p>Tak. Limit 10 000 zł brutto miesięcznie to przepis epizodyczny obowiązujący do końca 2026 r. Od 1 stycznia 2027 r. nie ma progu kwotowego: każda faktura dla podatnika musi być wystawiona w KSeF, niezależnie od kwoty. Wyłączenia, które zostają, są przedmiotowe i podmiotowe — na przykład faktury na rzecz osób fizycznych nieprowadzących działalności czy faktury podatników bez siedziby w Polsce — a nie kwotowe.</p>
+  </details>
+
+  <details><summary>Czy paragon z NIP do 450 zł nadal jest fakturą?</summary>
+    <p>Do 31 grudnia 2026 r. tak, w ramach przepisu przejściowego. Od 1 stycznia 2027 r. paragon z NIP nabywcy nadal można wystawić, ale nie będzie uznawany za fakturę uproszczoną — przy żadnej kwocie. Faktura dla podatnika powstaje w KSeF, także wtedy, gdy klient przyszedł z paragonem.</p>
+  </details>
+
+  <details><summary>Czy muszę podawać numer KSeF w tytule przelewu?</summary>
+    <p>Od 1 stycznia 2027 r. tak, jeżeli płacisz za fakturę objętą tym obowiązkiem: w tytule podajesz numer KSeF faktury albo identyfikator zbiorczy, gdy jedna płatność obejmuje kilka faktur. Dotyczy to również przelewów w mechanizmie podzielonej płatności. To obowiązek płatnika — i najmocniej uderza w bankowość elektroniczną i szablony przelewów, a nie w program do fakturowania.</p>
+  </details>
+
+  <details><summary>Jestem zwolniony z VAT z powodu limitu 240 tys. zł. Czy to mnie nie dotyczy?</summary>
+    <p>Dotyczy. Podatnicy zwolnieni podmiotowo i przedmiotowo mają obowiązek wystawiania faktur w KSeF — co do zasady od 1 kwietnia 2026 r., z możliwością korzystania z limitu 10 000 zł do końca 2026 r. Od 1 stycznia 2027 r. wystawiasz faktury w KSeF, nie wykazując VAT. Konsekwencja kary jest wtedy inna: nie ma podatku, od którego liczy się 100%, więc górna granica to 18,7% kwoty należności ogółem.</p>
+  </details>
+
+  <details><summary>Co się dzieje, gdy KSeF jest niedostępny?</summary>
+    <p>Możesz wystawić fakturę w trybie offline — z zachowaniem udostępnionego wzoru — i przesłać ją do systemu po ustaniu przyczyny: w trybie offline24 w ciągu jednego dnia roboczego, po awarii lub niedostępności w ciągu siedmiu dni. Faktura wystawiona w okresie awarii niezgodnie z wzorem oraz faktura nieprzesłana w terminie to odrębne naruszenia z art. 106ni ust. 1 pkt 2 i 3. Samo wystawienie poza systemem nie jest więc rozwiązaniem — liczy się przesłanie i UPO.</p>
+  </details>
+
+  <details><summary>Czy faktury od kontrahentów zagranicznych też muszę odbierać przez KSeF?</summary>
+    <p>Obowiązek odbierania faktur przez KSeF obowiązuje od 1 lutego 2026 r. Nie obejmuje podmiotów wskazanych w art. 106gb ust. 4 ustawy o VAT, w tym podmiotów zagranicznych i konsumentów. Faktura od kontrahenta niemieckiego bez polskiej siedziby nie trafia więc do KSeF jako faktura ustrukturyzowana — jej księgowanie pozostaje poza systemem.</p>
+  </details>
+
+  <details><summary>Od kiedy obowiązek obejmuje mnie, jeśli zacząłem działalność w 2025 r.?</summary>
+    <p>Próg 200 mln zł odnosi się do sprzedaży w 2024 r., więc nowa firma go nie przekroczyła. Jeśli wystawiasz faktury na więcej niż 10 000 zł brutto miesięcznie, obowiązek objął Cię 1 kwietnia 2026 r. Jeśli mniej — od 1 stycznia 2027 r. Data rejestracji działalności nie ma tu znaczenia; znaczenie mają dwie liczby: sprzedaż 2024 i miesięczna wartość faktur.</p>
+  </details>
+</section>
+
+<section class="g-sec g-prose">
+  <h2>Od czego zacząć w ostatnich tygodniach roku</h2>
+  <p>Sprawdź swój termin w <a href="./">teście obowiązku</a>, zobacz <a href="./ksef-2027-examples.html">cztery rachunki</a>, które pokazują, gdzie kończy się limit i ile wynosi maksymalna kara, i przejrzyj <a href="./ksef-2027-guide.html">poradnik</a> z terminarzem oraz wyłączeniami.</p>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Czy kary za błędy w KSeF już obowiązują?","acceptedAnswer":{"@type":"Answer","text":"Nie. Okres przejściowy bez kar trwał od 1 lutego do 31 grudnia 2026 r. Od 1 stycznia 2027 r. kary z art. 106ni miałyby obowiązywać na podstawie obecnego tekstu ustawy o VAT, ale Sejm 6 listopada 2026 r. uchwalił nowelizację (druk 3245), która przenosi ich start na 1 stycznia 2028 r. Senat przyjął ją bez poprawek 26 listopada, a 27 listopada trafiła do prezydenta. Do momentu podpisu i publikacji w Dzienniku Ustaw bezpiecznym założeniem jest termin 1 stycznia 2027 r."}},
+    {"@type":"Question","name":"Mam faktury na 60 zł miesięcznie. Czy od 2027 r. naprawdę muszę wchodzić do KSeF?","acceptedAnswer":{"@type":"Answer","text":"Tak. Limit 10 000 zł brutto miesięcznie to przepis epizodyczny obowiązujący do końca 2026 r. Od 1 stycznia 2027 r. nie ma progu kwotowego: każda faktura dla podatnika musi być wystawiona w KSeF, niezależnie od kwoty. Wyłączenia, które zostają, są przedmiotowe i podmiotowe — na przykład faktury na rzecz osób fizycznych nieprowadzących działalności czy faktury podatników bez siedziby w Polsce — a nie kwotowe."}},
+    {"@type":"Question","name":"Czy paragon z NIP do 450 zł nadal jest fakturą?","acceptedAnswer":{"@type":"Answer","text":"Do 31 grudnia 2026 r. tak, w ramach przepisu przejściowego. Od 1 stycznia 2027 r. paragon z NIP nabywcy nadal można wystawić, ale nie będzie uznawany za fakturę uproszczoną — przy żadnej kwocie. Faktura dla podatnika powstaje w KSeF, także wtedy, gdy klient przyszedł z paragonem."}},
+    {"@type":"Question","name":"Czy muszę podawać numer KSeF w tytule przelewu?","acceptedAnswer":{"@type":"Answer","text":"Od 1 stycznia 2027 r. tak, jeżeli płacisz za fakturę objętą tym obowiązkiem: w tytule podajesz numer KSeF faktury albo identyfikator zbiorczy, gdy jedna płatność obejmuje kilka faktur. Dotyczy to również przelewów w mechanizmie podzielonej płatności. To obowiązek płatnika — i najmocniej uderza w bankowość elektroniczną i szablony przelewów, a nie w program do fakturowania."}},
+    {"@type":"Question","name":"Jestem zwolniony z VAT z powodu limitu 240 tys. zł. Czy to mnie nie dotyczy?","acceptedAnswer":{"@type":"Answer","text":"Dotyczy. Podatnicy zwolnieni podmiotowo i przedmiotowo mają obowiązek wystawiania faktur w KSeF — co do zasady od 1 kwietnia 2026 r., z możliwością korzystania z limitu 10 000 zł do końca 2026 r. Od 1 stycznia 2027 r. wystawiasz faktury w KSeF, nie wykazując VAT. Konsekwencja kary jest wtedy inna: nie ma podatku, od którego liczy się 100%, więc górna granica to 18,7% kwoty należności ogółem."}},
+    {"@type":"Question","name":"Co się dzieje, gdy KSeF jest niedostępny?","acceptedAnswer":{"@type":"Answer","text":"Możesz wystawić fakturę w trybie offline — z zachowaniem udostępnionego wzoru — i przesłać ją do systemu po ustaniu przyczyny: w trybie offline24 w ciągu jednego dnia roboczego, po awarii lub niedostępności w ciągu siedmiu dni. Faktura wystawiona w okresie awarii niezgodnie z wzorem oraz faktura nieprzesłana w terminie to odrębne naruszenia z art. 106ni ust. 1 pkt 2 i 3. Samo wystawienie poza systemem nie jest więc rozwiązaniem — liczy się przesłanie i UPO."}},
+    {"@type":"Question","name":"Czy faktury od kontrahentów zagranicznych też muszę odbierać przez KSeF?","acceptedAnswer":{"@type":"Answer","text":"Obowiązek odbierania faktur przez KSeF obowiązuje od 1 lutego 2026 r. Nie obejmuje podmiotów wskazanych w art. 106gb ust. 4 ustawy o VAT, w tym podmiotów zagranicznych i konsumentów. Faktura od kontrahenta niemieckiego bez polskiej siedziby nie trafia więc do KSeF jako faktura ustrukturyzowana — jej księgowanie pozostaje poza systemem."}},
+    {"@type":"Question","name":"Od kiedy obowiązek obejmuje mnie, jeśli zacząłem działalność w 2025 r.?","acceptedAnswer":{"@type":"Answer","text":"Próg 200 mln zł odnosi się do sprzedaży w 2024 r., więc nowa firma go nie przekroczyła. Jeśli wystawiasz faktury na więcej niż 10 000 zł brutto miesięcznie, obowiązek objął Cię 1 kwietnia 2026 r. Jeśli mniej — od 1 stycznia 2027 r. Data rejestracji działalności nie ma tu znaczenia; znaczenie mają dwie liczby: sprzedaż 2024 i miesięczna wartość faktur."}}
+  ]
+}
+</script>
+</div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Narzędzia</h4>
+        <ul>
+          <li><a href="#test">Test obowiązku KSeF</a></li>
+          <li><a href="#walidator">Walidator XML FA(3)</a></li>
+          <li><a href="#limit">Limit 10 000 zł</a></li>
+          <li><a href="#kary">Kary z art. 106ni</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Inne darmowe narzędzia</h4>
+        <ul>
+          <li><a href="https://rulecalc.io/" hreflang="ko">Tools Lab — wszystkie narzędzia</a></li>
+          <li><a href="https://rulecalc.io/de-rechner/" hreflang="de">Rechenwerk (niemiecki)</a></li>
+          <li><a href="https://rulecalc.io/fr-calc/" hreflang="fr">Chiffre Lab (francuski)</a></li>
+          <li><a href="https://rulecalc.io/es-calc/" hreflang="es">Cifra Lab (hiszpański)</a></li>
+          <li><a href="https://rulecalc.io/jp-calc/" hreflang="ja">手取り計算ラボ (japoński)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ta strona</h4>
+        <ul>
+          <li><a href="privacy.html">Prywatność</a></li>
+          <li><a href="sitemap.xml">Mapa strony</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Faktura Lab · Dane sprawdzone 3 grudnia 2026 r. Bez konta i bez serwera: Twoje pliki nie opuszczają przeglądarki.</p>
+    <p class="legal">Kwoty i terminy orientacyjne, bez wartości porady podatkowej, księgowej lub prawnej.</p>
+  </div>
+  <nav class="rc-legal" data-rc-legal="1" aria-label="Informacje o serwisie" style="margin:18px 0 0;padding-top:12px;font-size:13.5px;line-height:1.9"><a href="https://rulecalc.io/en/about.html">O nas</a> &middot; <a href="https://rulecalc.io/en/terms.html">Regulamin</a> &middot; <a href="https://rulecalc.io/en/contact.html">Kontakt</a></nav>
+</footer>
+</body>
+</html>
